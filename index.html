@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101112">
+  <title>Protocolo Sentinela — Diretoria de Inteligência</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* O S é somente uma área de acionamento secreta: sem destaque, cursor ou animação. */
+    #sentinela{color:inherit;text-shadow:none;cursor:default;transition:none;outline:none;display:inline;padding:0;margin:0}
+    #sentinela:hover,#sentinela:focus{color:inherit;text-shadow:none;outline:none}
+    .login-box{animation:none}
+    .login-box button{font-family:Consolas,'Courier New',monospace}
+    .login-box button:focus-visible{outline:1px solid #b9b2a6;outline-offset:3px}
+  </style>
+</head>
+<body class="login-body">
+  <div class="login-noise"></div>
+  <div class="login-shell">
+    <header class="login-topline">
+      <div class="login-brand"><span class="mini-mark">✳</span> DIRETORIA DE INTELIGÊNCIA ESTRATÉGICA</div>
+      <div class="login-cycle"><span></span> REDE DA ALIANÇA <b>1939</b></div>
+    </header>
+    <main class="login-container">
+      <div class="login-emblem" aria-hidden="true"><span class="emblem-ring ring-one"></span><span class="emblem-ring ring-two"></span><span class="emblem-core">✳</span></div>
+      <p class="login-kicker">UNIDADE ECLIPSE // TERMINAL DE OPERAÇÕES</p>
+      <h1 class="sigilo">PROTOCOLO<br><span id="sentinela" role="button" tabindex="0" aria-controls="login-box" aria-expanded="false">S</span>ENTINELA</h1>
+      <p class="sigilo-sub">ARQUIVO CENTRAL DE INTELIGÊNCIA</p>
+      <div class="login-divider"><span></span> ACESSO OPERACIONAL <span></span></div>
+      <form id="login-box" class="login-box oculto" autocomplete="off">
+        <label for="user">IDENTIFICAÇÃO</label>
+        <input type="text" id="user" name="user" placeholder="IDENTIFICAÇÃO DO AGENTE" autocomplete="username" required>
+        <label for="pass">CREDENCIAL</label>
+        <input type="password" id="pass" name="pass" placeholder="CREDENCIAL DE ACESSO" autocomplete="current-password" required>
+        <button type="submit"><span>VALIDAR CREDENCIAL</span><b>↗</b></button>
+        <p id="erro" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <footer class="login-footer"><span>© PROTOCOLO SENTINELA</span><span>REGISTRO ESTRATÉGICO / 1939</span><span>ESTAÇÃO 01 / ATLÂNTICO</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /agents/{agentCode} {
+      function validRecord() {
+        return request.resource.data.keys().hasAll([
+          'code', 'status', 'data', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'code', 'status', 'data', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.code == agentCode
+        && request.resource.data.status in ['RASCUNHO', 'FINALIZADO']
+        && request.resource.data.data is map
+        && request.resource.data.createdAt is string
+        && request.resource.data.updatedAt is string;
+      }
+
+      // Não existe listagem pública. A consulta exige conhecer o ID secreto.
+      allow get: if true;
+      allow list: if false;
+
+      // O ID funciona como credencial de acesso (bearer ID).
+      allow create: if validRecord();
+      allow update: if validRecord()
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // Exclusão central não é oferecida pelo terminal público.
+      allow delete: if false;
+    }
+  }
+}

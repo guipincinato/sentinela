@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101112">
+  <title>Sistema C.R.I.S. — Protocolo Sentinela</title>
+  <link rel="stylesheet" href="cris.css">
+</head>
+<body class="cris-page">
+  <header class="cris-topbar">
+    <a class="cris-brand" href="home.html" aria-label="Voltar ao painel global">
+      <span class="brand-seal">PS</span>
+      <span><strong>PROTOCOLO <b>SENTINELA</b></strong><small>DIRETORIA DE LOGÍSTICA E REGISTRO</small></span>
+    </a>
+    <div class="topbar-center"><span class="signal-dot"></span> ARQUIVO CENTRAL <i></i> CICLO 1939</div>
+    <nav class="cris-nav">
+      <a href="home.html">← PAINEL GLOBAL</a>
+      <span class="nav-current">SISTEMA C.R.I.S.</span>
+    </nav>
+    <div class="cris-session-controls">
+      <span id="cris-session-user">ACESSO POR ID / SEM CONTA</span>
+    </div>
+  </header>
+
+  <main class="cris-main">
+    <section class="cris-heading">
+      <div>
+        <div class="eyebrow"><span></span> UNIDADE ECLIPSE / REGISTRO DE PESSOAL / NÍVEL 01</div>
+        <h1>SISTEMA <em>C.R.I.S.</em></h1>
+        <p>Terminal de digitalização e recuperação de perfis operacionais da Aliança. O acesso é feito por ID individual, sem contas ou senhas.</p>
+      </div>
+      <div class="heading-seal"><span>CRIS</span><b>1939</b></div>
+    </section>
+
+    <section class="command-strip" aria-label="Comunicado do Comando">
+      <div class="strip-stamp">D.L.R.</div>
+      <div><span class="strip-label">DIRETORIA DE LOGÍSTICA E REGISTRO // CIRCULAR INTERNA</span><p>“Para fins de logística e seguro, suas especificações devem constar no banco de dados da Aliança. Execute na ordem indicada.”</p></div>
+      <div class="strip-signature">Cnel. A. Vance</div>
+    </section>
+
+    <div class="view-switch" role="tablist" aria-label="Seções do sistema">
+      <button class="view-tab active" type="button" role="tab" aria-selected="true" data-view="builder">01 / DIGITALIZAR PERFIL</button>
+      <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="manual">02 / DIRETRIZ DO COMANDO</button>
+    </div>
+
+    <section id="builder-view" class="view-panel active" role="tabpanel">
+      <div class="builder-layout">
+        <section class="builder-main panel-frame">
+          <div class="panel-topline"><span>TERMINAL DE CADASTRO</span><span id="terminal-state" class="terminal-state">AGUARDANDO ENTRADA</span></div>
+          <div class="stepper" id="stepper" aria-label="Etapas do cadastro">
+            <button type="button" class="step-chip active" data-go-step="1"><b>01</b><span>ATRIBUTOS</span></button>
+            <button type="button" class="step-chip" data-go-step="2"><b>02</b><span>ORIGEM</span></button>
+            <button type="button" class="step-chip" data-go-step="3"><b>03</b><span>CLASSE / NEX</span></button>
+            <button type="button" class="step-chip" data-go-step="4"><b>04</b><span>PERÍCIAS / ECLIPSE</span></button>
+            <button type="button" class="step-chip" data-go-step="5"><b>05</b><span>COBERTURA</span></button>
+            <button type="button" class="step-chip" data-go-step="6"><b>06</b><span>DESCRIÇÃO</span></button>
+            <button type="button" class="step-chip" data-go-step="7"><b>07</b><span>REGISTROS</span></button>
+          </div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+
+          <form id="agent-form" novalidate>
+            <!-- ETAPA 1 -->
+            <section class="step-panel active" data-step-panel="1">
+              <div class="step-title"><div><span class="step-kicker">ETAPA 01 / CALIBRAGEM FISIOLÓGICA</span><h2>Atributos</h2></div><span class="step-index">01—07</span></div>
+              <p class="step-intro">O primeiro passo é o registro das suas capacidades físicas e mentais atuais. O sistema exibe um diagrama pentagonal padrão.</p>
+              <div class="rule-callout"><b>PROCEDIMENTO TÉCNICO</b><p>O sistema inicia todos os recrutas com valor base 1. O Comando autorizou um adicional de 4 pontos para distribuição livre. Um atributo pode ser reduzido a 0 para recuperar 1 ponto de distribuição. O limite inicial registrado é 3. Um atributo pode ser reduzido a 0 para liberar um ponto adicional. Não tente inserir valores superiores; o sistema bloqueará a entrada.</p></div>
+              <div class="attribute-layout">
+                <div class="attribute-wheel" aria-label="Distribuição de atributos">
+                  <div class="wheel-center"><small>VALOR</small><strong id="attribute-total">05</strong><span>/ 15</span></div>
+                  <div class="attribute-node node-for" data-attribute-node="for"><span>FOR</span><b id="value-for">1</b></div>
+                  <div class="attribute-node node-agi" data-attribute-node="agi"><span>AGI</span><b id="value-agi">1</b></div>
+                  <div class="attribute-node node-int" data-attribute-node="int"><span>INT</span><b id="value-int">1</b></div>
+                  <div class="attribute-node node-pre" data-attribute-node="pre"><span>PRE</span><b id="value-pre">1</b></div>
+                  <div class="attribute-node node-vig" data-attribute-node="vig"><span>VIG</span><b id="value-vig">1</b></div>
+                  <svg class="wheel-lines" viewBox="0 0 320 280" aria-hidden="true"><polygon points="160,22 297,122 244,270 76,270 23,122" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/><polygon points="160,65 250,130 216,230 104,230 70,130" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/></svg>
+                </div>
+                <div class="attribute-controls" id="attribute-controls">
+                  <div class="points-counter"><span>PONTOS ADICIONAIS DISPONÍVEIS</span><strong><b id="points-left">04</b><small> / 04</small></strong><div class="points-track"><i id="points-progress"></i></div></div>
+                  <div class="attribute-row" data-attribute="for"><div><b>FORÇA</b><small>FOR / CAPACIDADE FÍSICA</small></div><div class="stepper-control"><button type="button" data-attr-change="for" data-delta="-1" aria-label="Diminuir força">−</button><strong>1</strong><button type="button" data-attr-change="for" data-delta="1" aria-label="Aumentar força">+</button></div></div>
+                  <div class="attribute-row" data-attribute="agi"><div><b>AGILIDADE</b><small>AGI / COORDENAÇÃO E REFLEXOS</small></div><div class="stepper-control"><button type="button" data-attr-change="agi" data-delta="-1" aria-label="Diminuir agilidade">−</button><strong>1</strong><button type="button" data-attr-change="agi" data-delta="1" aria-label="Aumentar agilidade">+</button></div></div>
+                  <div class="attribute-row" data-attribute="int"><div><b>INTELECTO</b><small>INT / RACIOCÍNIO E CONHECIMENTO</small></div><div class="stepper-control"><button type="button" data-attr-change="int" data-delta="-1" aria-label="Diminuir intelecto">−</button><strong>1</strong><button type="button" data-attr-change="int" data-delta="1" aria-label="Aumentar intelecto">+</button></div></div>
+                  <div class="attribute-row" data-attribute="pre"><div><b>PRESENÇA</b><small>PRE / INFLUÊNCIA E PERCEPÇÃO SOCIAL</small></div><div class="stepper-control"><button type="button" data-attr-change="pre" data-delta="-1" aria-label="Diminuir presença">−</button><strong>1</strong><button type="button" data-attr-change="pre" data-delta="1" aria-label="Aumentar presença">+</button></div></div>
+                  <div class="attribute-row" data-attribute="vig"><div><b>VIGOR</b><small>VIG / RESISTÊNCIA E CONSTITUIÇÃO</small></div><div class="stepper-control"><button type="button" data-attr-change="vig" data-delta="-1" aria-label="Diminuir vigor">−</button><strong>1</strong><button type="button" data-attr-change="vig" data-delta="1" aria-label="Aumentar vigor">+</button></div></div>
+                </div>
+              </div>
+              <p class="micro-note"><span>!</span> Distribua os pontos conforme sua aptidão real. Não haverá recalibragem posterior.</p>
+            </section>
+
+            <!-- ETAPA 2 / ORIGEM -->
+            <section class="step-panel" data-step-panel="2">
+              <div class="step-title"><div><span class="step-kicker">ETAPA 02 / HISTÓRICO DE FORMAÇÃO</span><h2>Origem</h2></div><span class="step-index">02—07</span></div>
+              <p class="step-intro">“Preciso saber quem você era antes de receber o nosso convite. Não confunda sua profissão anterior com o treinamento que receberá aqui.” — Cnel. Vance</p>
+              <div class="rule-callout"><b>REGISTRO CIVIL / ORDEM PARANORMAL</b><p>A origem representa sua trajetória antes do contato com o paranormal. Escolha a que melhor corresponde ao histórico do personagem. A Formação Eclipse será registrada separadamente; ela não substitui nem ocupa o campo de origem.</p></div>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="origin">ORIGEM</label><select id="origin" data-field="origin"><option value="">SELECIONE SUA ORIGEM</option>
+                  <option>Acadêmico</option><option>Agente de Saúde</option><option>Amnésico</option><option>Artista</option><option>Atleta</option><option>Chef</option><option>Criminoso</option><option>Cultista Arrependido</option><option>Desgarrado</option><option>Engenheiro</option><option>Executivo</option><option>Investigador</option><option>Lutador</option><option>Magnata</option><option>Mercenário</option><option>Militar</option><option>Operário</option><option>Policial</option><option>Religioso</option><option>Servidor Público</option><option>Teórico da Conspiração</option><option>T.I.</option><option>Trabalhador Rural</option><option>Trambiqueiro</option><option>Universitário</option><option>Vítima</option><option value="__custom">Outra / origem aprovada pelo mestre</option>
+                </select></div>
+                <div class="field-wrap hidden" id="origin-custom-wrap"><label class="field-label" for="origin-custom">ESPECIFIQUE A ORIGEM</label><input id="origin-custom" data-field="originCustom" type="text" maxlength="100" placeholder="ORIGEM PERSONALIZADA"></div>
+              </div>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="origin-skill-one">PERÍCIA DA ORIGEM / 01</label><select id="origin-skill-one" data-field="originSkillOne" class="skill-option-select"><option value="">SELECIONE</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="origin-skill-two">PERÍCIA DA ORIGEM / 02</label><select id="origin-skill-two" data-field="originSkillTwo" class="skill-option-select"><option value="">SELECIONE</option></select></div>
+              </div>
+              <div class="field-wrap"><label class="field-label" for="origin-power">PODER DA ORIGEM</label><input id="origin-power" data-field="originPower" maxlength="100" placeholder="NOME DO PODER CONCEDIDO PELA ORIGEM"></div>
+              <div class="field-wrap"><label class="field-label" for="origin-power-notes">REGISTRO / EFEITO DO PODER DE ORIGEM</label><textarea id="origin-power-notes" data-field="originPowerNotes" rows="3" maxlength="1200" placeholder="ANOTE O FUNCIONAMENTO E AS CONDIÇÕES DO PODER. O COMANDO CONFERIRÁ A REGRA."></textarea></div>
+              <p class="micro-note"><span>!</span> Origens personalizadas e alterações na lista-base dependem de aprovação do mestre. Em caso de dúvida, não invente benefícios: registre o campo e solicite validação.</p>
+            </section>
+
+            <!-- ETAPA 3 / CLASSE E NEX -->
+            <section class="step-panel" data-step-panel="3">
+              <div class="step-title"><div><span class="step-kicker">ETAPA 03 / CLASSIFICAÇÃO DE CAMPO</span><h2>Classe e NEX</h2></div><span class="step-index">03—07</span></div>
+              <p class="step-intro">“O campo de classificação foi projetado para outro sistema. Não reconheço essas três categorias. Marque a opção que descreve melhor sua aptidão e siga em frente; tratarei qualquer inconsistência como falha de interface.” — Cnel. Vance</p>
+              <div class="rule-callout"><b>EVOLUÇÃO DE ATRIBUTOS / NEX</b><p>Os valores acima representam a distribuição inicial. Nos marcos NEX 20%, 50%, 80% e 95%, registre o atributo aprimorado em cada avanço. O limite final é 5. O sistema habilita somente os marcos já alcançados.</p></div>
+              <div class="field-grid two-grid attribute-advancement-grid">
+                <div class="field-wrap"><label class="field-label" for="attribute-boost-20">NEX 20% / AUMENTO</label><select id="attribute-boost-20" data-field="attributeBoost20"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="attribute-boost-50">NEX 50% / AUMENTO</label><select id="attribute-boost-50" data-field="attributeBoost50"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="attribute-boost-80">NEX 80% / AUMENTO</label><select id="attribute-boost-80" data-field="attributeBoost80"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="attribute-boost-95">NEX 95% / AUMENTO</label><select id="attribute-boost-95" data-field="attributeBoost95"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
+              </div>
+              <p id="attribute-advancement-feedback" class="micro-note"><span>!</span> Os avanços de atributo são habilitados conforme o NEX informado.</p>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="character-class">CLASSE</label><select id="character-class" data-field="characterClass"><option value="">SELECIONE A CLASSE</option><option>Combatente</option><option>Especialista</option><option>Ocultista</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="nex">NÍVEL DE EXPOSIÇÃO PARANORMAL (NEX)</label><select id="nex" data-field="nex"><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option><option value="40">40%</option><option value="45">45%</option><option value="50">50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></div>
+              </div>
+              <div id="combatant-required-skills" class="field-grid two-grid hidden">
+                <div class="field-wrap"><label class="field-label" for="class-required-one">COMBATENTE / ESCOLHA 01</label><select id="class-required-one" data-field="classRequiredOne"><option>Luta</option><option>Pontaria</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="class-required-two">COMBATENTE / ESCOLHA 02</label><select id="class-required-two" data-field="classRequiredTwo"><option>Fortitude</option><option>Reflexos</option></select></div>
+              </div>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="class-trail">TRILHA</label><select id="class-trail" data-field="classTrail"><option value="">SELECIONE A CLASSE PRIMEIRO</option></select><small>A trilha é escolhida a partir de NEX 10%. Em NEX 5%, deixe em branco.</small></div>
+                <div class="field-wrap"><label class="field-label" for="class-power">PODER / HABILIDADE DE CLASSE</label><input id="class-power" data-field="classPower" maxlength="120" placeholder="REGISTRE O PODER OU HABILIDADE SELECIONADA"></div>
+              </div>
+              <div class="stat-summary" id="class-stat-summary" aria-live="polite"><div><span>PONTOS DE VIDA</span><b id="class-pv">—</b></div><div><span>PONTOS DE ESFORÇO</span><b id="class-pe">—</b></div><div><span>SANIDADE</span><b id="class-san">—</b></div><div><span>PE / RODADA</span><b id="class-pe-round">—</b></div></div>
+              <p class="micro-note"><span>!</span> Valores calculados como referência a partir da classe, NEX, Vigor e Presença. Poderes, trilhas, Transcender e alterações concedidas pelo mestre podem modificar estes números; confira o valor final com o Comando.</p>
+              <div class="field-wrap"><label class="field-label" for="class-notes">HABILIDADES DE CLASSE / TRILHA / EVOLUÇÃO</label><textarea id="class-notes" data-field="classNotes" rows="3" maxlength="1600" placeholder="REGISTRE AS HABILIDADES JÁ DESBLOQUEADAS E SEUS DETALHES. OS PRÉ-REQUISITOS DEVEM SER CONFERIDOS COM O MESTRE."></textarea></div>
+              <div class="command-note"><span class="note-mark">NOTA DO COMANDO</span><p>Se aparecer um aviso sobre exposição paranormal, não o encaminhe ao setor de imprensa. O departamento técnico insiste que seja uma instabilidade de codificação. Eu não tenho tempo para discutir mais um relatório sobre “elementos”. — A. Vance</p></div>
+            </section>
+
+            <!-- ETAPA 4 / PERÍCIAS E FORMAÇÃO ECLIPSE -->
+            <section class="step-panel" data-step-panel="4">
+              <div class="step-title"><div><span class="step-kicker">ETAPA 04 / QUADRO DE COMPETÊNCIAS</span><h2>Perícias e Formação Eclipse</h2></div><span class="step-index">04—07</span></div>
+              <p class="step-intro">“O sistema parece ter importado uma tabela de competências que não consta em nosso manual. Preencha conforme sua formação. O treinamento que oferecemos está logo abaixo; não misture os dois registros.” — Cnel. Vance</p>
+              <div class="skill-counters"><div><span>TREINADAS</span><strong><b id="trained-count">00</b></strong></div><div><span>VETERANAS</span><strong><b id="veteran-count">00</b></strong></div><div><span>EXPERT</span><strong><b id="expert-count">00</b></strong></div></div>
+              <div class="skill-legend"><span>Registre todas as perícias recebidas pela origem e classe, além das escolhas livres. O sistema considera 28 perícias; o grau de treinamento deve respeitar seu NEX e a validação do mestre.</span></div><p id="training-rank-guidance" class="micro-note"><span>!</span> Selecione a classe e o NEX para consultar os avanços de Grau de Treinamento disponíveis.</p>
+              <div class="rule-callout"><b>DISTRIBUIÇÃO BASE / ORDEM PARANORMAL</b><p>Origem: duas perícias. Combatente: Luta ou Pontaria, Fortitude ou Reflexos, mais 1 + Intelecto. Especialista: 7 + Intelecto à escolha. Ocultista: Ocultismo e Vontade, mais 3 + Intelecto. O total não inclui os três treinamentos Eclipse abaixo.</p></div>
+              <div id="skill-list" class="skill-list" aria-label="Seleção de perícias"></div>
+              <div class="rule-callout"><b>FORMAÇÃO ECLIPSE / TREINAMENTO UNIVERSAL</b><p>Todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre Crime, Investigação, Percepção, Tecnologia, Diplomacia, Intuição e Profissão. Se o agente já possuir treinamento em uma perícia concedida, deverá substituí-la por outra elegível. Não duplique nem rebaixe treinamento anterior.</p></div>
+              <div class="field-grid three-grid eclipse-training-grid">
+                <div class="field-wrap"><label class="field-label" for="eclipse-skill-one">FORMAÇÃO / SLOT 01</label><select id="eclipse-skill-one" data-field="eclipseSkillOne" class="eclipse-skill-select"></select></div>
+                <div class="field-wrap"><label class="field-label" for="eclipse-skill-two">FORMAÇÃO / SLOT 02</label><select id="eclipse-skill-two" data-field="eclipseSkillTwo" class="eclipse-skill-select"></select></div>
+                <div class="field-wrap"><label class="field-label" for="eclipse-skill-three">FORMAÇÃO / SLOT 03</label><select id="eclipse-skill-three" data-field="eclipseSkillThree" class="eclipse-skill-select"></select></div>
+              </div>
+              <p id="eclipse-training-feedback" role="status"></p>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="eclipse-specialization">ESPECIALIZAÇÃO DE ESPIONAGEM</label><select id="eclipse-specialization" data-field="eclipseSpecialization"><option value="">SELECIONE UMA ESPECIALIZAÇÃO</option><option>Fantasma</option><option>Diplomata</option><option>Engenheiro de Campo</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="eclipse-go">GRAU OPERACIONAL</label><input id="eclipse-go" data-field="eclipseGO" type="text" value="GO II — ESPECIALISTA" readonly aria-readonly="true"><small>Todos começam em GO II. A progressão é determinada pelo Comando, independentemente do NEX.</small></div>
+              </div>
+              <div id="eclipse-specialization-info" class="specialization-info" aria-live="polite"><p>Selecione sua especialização para consultar as habilidades autorizadas.</p></div>
+              <p class="micro-note"><span>!</span> A Formação Eclipse não substitui a classe, a origem, o NEX ou as perícias de Ordem Paranormal. É uma camada profissional independente.</p>
+            </section>
+
+            <!-- ETAPA 5 -->
+            <section class="step-panel" data-step-panel="5">
+              <div class="step-title"><div><span class="step-kicker">ETAPA 05 / DOCUMENTAÇÃO DE COBERTURA</span><h2>Identidade falsa</h2></div><span class="step-index">05—07</span></div>
+              <p class="step-intro">O sistema apresentará um campo de texto livre. Não utilize este espaço para escrever biografias desnecessárias.</p>
+              <div class="cover-warning"><span>CLASSIFICAÇÃO</span><b>DOCUMENTAÇÃO EXTERNA / REICH</b></div>
+              <div class="field-grid three-grid">
+                <div class="field-wrap"><label class="field-label" for="cover-name">PERSONAGEM / NOME FALSO</label><input id="cover-name" data-field="coverName" type="text" maxlength="80" placeholder="NOME DA IDENTIDADE DE COBERTURA"></div>
+                <div class="field-wrap"><label class="field-label" for="cover-profession">PROFISSÃO DE FACHADA</label><input id="cover-profession" data-field="coverProfession" type="text" maxlength="80" placeholder="OCUPAÇÃO DECLARADA"></div>
+                <div class="field-wrap"><label class="field-label" for="cover-nationality">NACIONALIDADE DA COBERTURA</label><input id="cover-nationality" data-field="coverNationality" type="text" maxlength="80" placeholder="NACIONALIDADE FALSA"></div>
+              </div>
+              <div class="field-wrap cover-letter-wrap"><div class="field-heading"><label class="field-label" for="cover-letter">CARTA FORMAL AOS SUPERIORES</label><button id="generate-letter" class="subtle-button" type="button">GERAR MINUTA ↗</button></div><textarea id="cover-letter" data-field="coverLetter" rows="9" placeholder="REDAJA A CARTA FORMAL DE SOLICITAÇÃO E REGISTRO DA IDENTIDADE DE COBERTURA..."></textarea><small>O nome, a profissão e a nacionalidade informados acima devem constar na carta. A minuta pode ser revisada antes do envio.</small></div>
+              <div class="rule-callout danger-callout"><b>ATENÇÃO / DOCUMENTOS DE FRONTEIRA</b><p>Uma vez que você envie esses dados na carta, o programa cuidará automaticamente da geração de passaportes falsos, vistos e documentação de suporte. Seja preciso. Se você errar a grafia do seu nome falso aqui, seus documentos virão errados e você será preso na fronteira.</p></div>
+            </section>
+
+            <!-- ETAPA 6 -->
+            <section class="step-panel" data-step-panel="6">
+              <div class="step-title"><div><span class="step-kicker">ETAPA 06 / IDENTIFICAÇÃO INTERNA</span><h2>Descrição do agente</h2></div><span class="step-index">06—07</span></div>
+              <p class="step-intro">Até este ponto, você definiu os parâmetros técnicos do seu perfil operacional. O sistema agora solicita informações descritivas que não impactam diretamente cálculos, mas são essenciais para a consistência do seu registro e para a credibilidade da sua atuação em campo.</p>
+              <p class="step-intro">Os dados inseridos a seguir serão utilizados para identificação interna, relatórios posteriores e validação cruzada entre setores da Aliança. Informações vagas, contraditórias ou incoerentes geram ruído administrativo e comprometem operações futuras.</p>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="agent-player">JOGADOR</label><input id="agent-player" data-field="player" type="text" maxlength="80" placeholder="NOME DO RESPONSÁVEL PELO AGENTE"></div>
+                <div class="field-wrap"><label class="field-label" for="agent-character">PERSONAGEM / IDENTIDADE DE COBERTURA</label><input id="agent-character" type="text" readonly aria-readonly="true" placeholder="PREENCHIDO NA ETAPA ANTERIOR"><small>Vinculado ao nome falso informado na documentação.</small></div>
+              </div>
+              <div class="field-wrap"><label class="field-label" for="agent-appearance">APARÊNCIA</label><textarea id="agent-appearance" data-field="appearance" rows="3" maxlength="1200" placeholder="IDADE APARENTE, PORTE FÍSICO, POSTURA, TRAÇOS MARCANTES E VESTIMENTA HABITUAL..."></textarea><small>Descrição objetiva de como o agente é percebido por terceiros.</small></div>
+              <div class="field-wrap"><label class="field-label" for="agent-personality">PERSONALIDADE</label><textarea id="agent-personality" data-field="personality" rows="3" maxlength="1400" placeholder="PADRÕES COMPORTAMENTAIS OBSERVÁVEIS, REAÇÃO SOB PRESSÃO, COMUNICAÇÃO, AUTORIDADE E RISCO..."></textarea><small>Prefira características observáveis a adjetivos vagos.</small></div>
+              <div class="field-wrap"><label class="field-label" for="agent-history">HISTÓRICO</label><textarea id="agent-history" data-field="history" rows="4" maxlength="1800" placeholder="FORMAÇÃO, TRAJETÓRIA PROFISSIONAL, DESLOCAMENTOS E VÍNCULOS PLAUSÍVEIS..."></textarea><small>Este não é um espaço para confissões pessoais. Tudo o que constar aqui deve ser defensável sob questionamento externo.</small></div>
+              <div class="field-wrap"><label class="field-label" for="agent-objective">OBJETIVO</label><textarea id="agent-objective" data-field="objective" rows="3" maxlength="1200" placeholder="POR QUE SUA IDENTIDADE ESTÁ VINCULADA À ORDEM E POR QUE VOCÊ ACEITA PARTICIPAR DAS OPERAÇÕES?"></textarea></div>
+              <details class="system-bug-note"><summary>NOTA DE SISTEMA / ERROS DE INTERFACE (BUG)</summary><p>Durante o processo, é possível que você visualize abas ou botões rotulados como “Rituais”, “Poderes”, “NEX” ou “Elementos”.</p><p>O software C.R.I.S. utiliza um código-fonte adaptado que apresenta instabilidades visuais. Esses botões são resquícios de programação (“bugs”) sem função real.</p><p>O Protocolo Sentinela opera com ciência e fatos. Ignore qualquer menu que sugira capacidades paranormais ou místicas. Isso é apenas lixo de código.</p></details>
+              <div class="final-check"><span class="check-square">✓</span><div><b>REVISÃO FINAL</b><p>Revise seus dados. Se estiverem corretos, finalize o registro. Aguarde a emissão da credencial.</p></div></div>
+            </section>
+
+            <!-- ETAPA 7 / REGISTROS PARANORMAIS -->
+            <section class="step-panel" data-step-panel="7">
+              <div class="step-title"><div><span class="step-kicker">ETAPA 07 / REGISTRO DE ANOMALIAS</span><h2>Poderes, rituais e elementos</h2></div><span class="step-index">07—07</span></div>
+              <p class="step-intro">“Se essas abas realmente apareceram no seu terminal, registre o que viu e não discuta o assunto com funcionários externos. O setor técnico insiste que é um erro visual. Estou começando a duvidar da competência desse setor.” — Cnel. Vance</p>
+              <div class="rule-callout danger-callout"><b>NOTA DE INTERFACE / POSSÍVEL FALHA</b><p>O memorando original ordena ignorar estes campos. Eles foram mantidos no terminal apenas para preservar registros que já constem em arquivos importados. Não interprete a presença dos campos como autorização para uso operacional. A decisão cabe ao Comando.</p></div>
+              <div class="rule-callout"><b>RECURSOS DO AGENTE</b><p>Os valores máximos são calculados a partir da classe e do NEX. Registre os valores atuais após ferimentos, gastos e efeitos. Defesa, deslocamento, resistências e condições podem ser alterados por equipamentos, poderes e circunstâncias.</p></div>
+              <div class="field-grid three-grid">
+                <div class="field-wrap"><label class="field-label" for="current-pv">PV ATUAIS</label><input id="current-pv" data-field="currentPV" type="number" min="0" step="1" placeholder="ATUAIS"></div>
+                <div class="field-wrap"><label class="field-label" for="current-pe">PE ATUAIS</label><input id="current-pe" data-field="currentPE" type="number" min="0" step="1" placeholder="ATUAIS"></div>
+                <div class="field-wrap"><label class="field-label" for="current-san">SANIDADE ATUAL</label><input id="current-san" data-field="currentSAN" type="number" min="0" step="1" placeholder="ATUAL"></div>
+              </div>
+              <div class="field-grid three-grid">
+                <div class="field-wrap"><label class="field-label" for="defense">DEFESA</label><input id="defense" data-field="defense" type="number" min="0" step="1" placeholder="VALOR"></div>
+                <div class="field-wrap"><label class="field-label" for="movement">DESLOCAMENTO</label><input id="movement" data-field="movement" type="text" maxlength="40" placeholder="EX.: 9 M"></div>
+                <div class="field-wrap"><label class="field-label" for="resistances">RESISTÊNCIAS</label><input id="resistances" data-field="resistances" type="text" maxlength="180" placeholder="TIPO / VALOR"></div>
+              </div>
+              <div class="field-wrap"><label class="field-label" for="elements">ELEMENTOS REGISTRADOS</label><select id="elements" data-field="elements"><option value="">NENHUM / NÃO REGISTRADO</option><option>Sangue</option><option>Morte</option><option>Conhecimento</option><option>Energia</option><option>Medo</option><option>Múltiplos / consultar mestre</option></select></div>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="paranormal-status">STATUS DO REGISTRO</label><select id="paranormal-status" data-field="paranormalStatus"><option>Não identificado</option><option>Em observação</option><option>Confirmado pelo Comando</option><option>Restrito / classificação superior</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="transcendence-count">TRANSCENDER / REGISTROS</label><input id="transcendence-count" data-field="transcendenceCount" type="number" min="0" max="20" placeholder="QUANTIDADE DE VEZES"></div>
+              </div>
+              <div class="field-wrap"><label class="field-label" for="class-powers">PODERES DE CLASSE, TRILHA E PARANORMAIS</label><textarea id="class-powers" data-field="paranormalPowers" rows="5" maxlength="5000" placeholder="NOME / NEX DE AQUISIÇÃO / PRÉ-REQUISITOS / CUSTO / EFEITOS / LIMITAÇÕES. INCLUA PODERES DE CLASSE, TRILHA E PODERES PARANORMAIS."></textarea></div>
+              <div class="field-wrap"><label class="field-label" for="rituals">RITUAIS CONHECIDOS</label><textarea id="rituals" data-field="rituals" rows="6" maxlength="7000" placeholder="UM RITUAL POR BLOCO: NOME, ELEMENTO, CÍRCULO, EXECUÇÃO, ALCANCE, ALVO, DURAÇÃO, RESISTÊNCIA, CUSTO E APRIMORAMENTOS."></textarea></div>
+              <div class="field-grid two-grid">
+                <div class="field-wrap"><label class="field-label" for="weapons">ARMAS E ATAQUES</label><textarea id="weapons" data-field="weapons" rows="4" maxlength="3000" placeholder="ARMA / TESTE / DANO / CRÍTICO / ALCANCE / MUNIÇÃO"></textarea></div>
+                <div class="field-wrap"><label class="field-label" for="equipment">PROTEÇÕES E EQUIPAMENTO</label><textarea id="equipment" data-field="equipment" rows="4" maxlength="3000" placeholder="ITEM / CATEGORIA / ESPAÇOS / ESTADO / OBSERVAÇÕES"></textarea></div>
+              </div>
+              <div class="field-wrap"><label class="field-label" for="paranormal-notes">OBSERVAÇÕES / RESTRIÇÕES DO COMANDO</label><textarea id="paranormal-notes" data-field="paranormalNotes" rows="3" maxlength="1800" placeholder="INFORMAÇÕES ADICIONAIS, LIMITAÇÕES OU CLASSIFICAÇÃO DE SIGILO."></textarea></div>
+              <div class="micro-note"><span>!</span> O terminal contém campos para classe, trilha, perícias, recursos, poderes, rituais, armas e equipamento. O catálogo integral de rituais, poderes, habilidades e itens será preenchido a partir da referência de regras usada pela mesa. Nenhum efeito foi inventado ou copiado de livro.</div>
+            </section>
+
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            <div class="form-actions">
+              <button type="button" id="prev-step" class="secondary-action" disabled>← ETAPA ANTERIOR</button>
+              <div class="action-right"><button type="button" id="save-draft" class="quiet-action">SALVAR RASCUNHO</button><button type="button" id="next-step" class="primary-action">PRÓXIMA ETAPA ↗</button><button type="button" id="finish-registration" class="primary-action hidden">FINALIZAR REGISTRO ✓</button></div>
+            </div>
+          </form>
+        </section>
+
+        <aside class="builder-aside">
+          <section class="panel-frame identity-preview">
+            <div class="panel-topline"><span>PRÉ-VISUALIZAÇÃO DO REGISTRO</span><span class="preview-led">● AGUARDANDO</span></div>
+            <div class="preview-classification"><span>ALIANÇA / UNIDADE ECLIPSE</span><b>ACESSO 01</b></div>
+            <div class="preview-monogram" id="preview-monogram">—</div>
+            <h2 id="preview-name">AGENTE NÃO IDENTIFICADO</h2>
+            <p id="preview-player">RESPONSÁVEL: NÃO INFORMADO</p>
+            <div class="preview-separator"></div>
+            <div class="preview-line"><span>CLASSE / NEX</span><b id="preview-class">PENDENTE / 5%</b></div>
+            <div class="preview-line"><span>ORIGEM</span><b id="preview-origin">PENDENTE</b></div>
+            <div class="preview-line"><span>FORMAÇÃO</span><b id="preview-eclipse">PENDENTE</b></div>
+            <div class="preview-line"><span>PERÍCIAS</span><b id="preview-skills">00 REGISTRADAS</b></div>
+            <div class="preview-line"><span>ATRIBUTOS</span><b id="preview-attributes">FOR 1 · AGI 1 · INT 1 · PRE 1 · VIG 1</b></div>
+            <div class="preview-separator"></div>
+            <div class="preview-state"><span class="signal-dot"></span><span id="preview-state-text">CADASTRO EM PREPARAÇÃO</span></div>
+            <p class="local-note">Cada ficha possui um ID único. Não existe conta ou senha: quem possuir o ID poderá recuperar e editar o registro. Guarde-o e não o divulgue.</p>
+          </section>
+          <section class="panel-frame issued-id-panel hidden" id="issued-id-panel">
+            <div class="panel-topline"><span>ID DE RECUPERAÇÃO / CREDENCIAL</span><b>GUARDE</b></div>
+            <strong id="issued-id-value" class="issued-id-value">PS-39-00000000-00000000-00000000-00000000</strong>
+            <p>Este código é a única chave para localizar e alterar esta ficha em outro dispositivo.</p>
+            <button type="button" id="copy-issued-id" class="new-agent-button">COPIAR ID DE RECUPERAÇÃO</button>
+          </section>
+          <section class="panel-frame local-records">
+            <div class="panel-topline"><span>RECUPERAR FICHA</span><b>POR ID</b></div>
+            <div class="field-wrap recovery-field">
+              <label class="field-label" for="record-lookup-id">ID DA CREDENCIAL / RECUPERAÇÃO</label>
+              <input id="record-lookup-id" type="text" maxlength="45" autocomplete="off" spellcheck="false" placeholder="PS-39-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+            </div>
+            <button type="button" id="recover-record" class="new-agent-button">LOCALIZAR NO ARQUIVO CENTRAL ↗</button>
+            <p id="recovery-feedback" class="recovery-feedback" role="status" aria-live="polite"></p>
+            <div class="panel-topline recent-topline"><span>REGISTROS RECENTES NESTE TERMINAL</span><b id="record-count">00</b></div>
+            <div id="saved-records" class="saved-records"><p class="empty-records">Nenhuma ficha recuperada neste terminal.</p></div>
+            <button type="button" id="new-agent" class="new-agent-button">＋ NOVO AGENTE</button>
+          </section>
+          <section class="aside-warning"><span>!</span><p>O C.R.I.S. é uma ferramenta de registro. A conferência final e a aprovação do perfil permanecem sob responsabilidade do Comando.</p></section>
+        </aside>
+      </div>
+
+      <section id="credential-result" class="credential-result hidden" aria-live="polite">
+        <div class="credential-heading"><span class="eyebrow">DIRETORIA DE LOGÍSTICA E REGISTRO / CREDENCIAL EMITIDA</span><b>✓ REGISTRO CONCLUÍDO</b></div>
+        <div class="credential-card" id="credential-card"></div>
+        <div class="credential-actions"><button type="button" id="export-text" class="secondary-action">EXPORTAR DOSSIÊ .TXT</button><button type="button" id="export-json" class="secondary-action">EXPORTAR CÓPIA .JSON</button><button type="button" id="print-record" class="primary-action">IMPRIMIR / SALVAR PDF</button></div>
+      </section>
+    </section>
+
+    <section id="manual-view" class="view-panel manual-view" role="tabpanel" hidden>
+      <div class="manual-heading"><span class="eyebrow"><span></span> CIRCULAR / 28 DE AGOSTO DE 1939</span><h2>PROCEDIMENTO DE DIGITALIZAÇÃO DE PERFIL</h2><p>Documento expedido pelo Comando Geral para os agentes operacionais da Unidade Eclipse.</p></div>
+      <article class="memorandum panel-frame">
+        <div class="memo-letterhead"><div><b>PROTOCOLO SENTINELA</b><span>DIRETORIA DE LOGÍSTICA E REGISTRO</span></div><div class="memo-stamp">CIRCULAÇÃO<br>RESTRITA</div></div>
+        <div class="memo-meta"><p><b>DE:</b> CORONEL A. VANCE (COMANDO)</p><p><b>PARA:</b> AGENTE OPERACIONAL (NÍVEL DE ACESSO 1)</p><p><b>ASSUNTO:</b> PROCEDIMENTO DE DIGITALIZAÇÃO DE PERFIL</p><p><b>DATA:</b> 28 DE AGOSTO DE 1939</p></div>
+        <div class="memo-body">
+          <p>Agente,</p>
+          <p>Sua admissão na Unidade Eclipse foi autorizada. Para fins de logística e seguro, precisamos que suas especificações sejam inseridas no banco de dados da Aliança (Sistema C.R.I.S.).</p>
+          <p>Abaixo, apresento o protocolo passo a passo. Para evitar erros de preenchimento que gerem atrasos administrativos, estou anexando capturas do meu próprio arquivo como gabarito visual. Observe onde os dados foram alocados no meu registro e replique o procedimento com as suas informações.</p>
+          <p>Execute na ordem indicada.</p>
+
+          <h3>1. CALIBRAGEM FISIOLÓGICA (ATRIBUTOS)</h3>
+          <p>O primeiro passo é o registro das suas capacidades físicas e mentais atuais. O sistema exibe um diagrama pentagonal padrão.</p>
+          <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA TELA DE ATRIBUTOS)</p>
+          <b>PROCEDIMENTO TÉCNICO:</b>
+          <p>O sistema inicia todos os recrutas com valor base 1. O Comando autorizou um adicional de 4 pontos para distribuição livre. Um atributo pode ser reduzido a 0 para recuperar 1 ponto de distribuição.</p>
+          <p><b>TRAVA DE SEGURANÇA:</b> O limite inicial registrado é 3. Um atributo pode ser reduzido a 0 para liberar um ponto adicional. Não tente inserir valores superiores; o sistema bloqueará a entrada.</p>
+          <p>Distribua os pontos conforme sua aptidão real. Não haverá recalibragem posterior.</p>
+
+          <h3>2. REGISTRO DE ORIGEM (HISTÓRICO CIVIL)</h3>
+          <p>O formulário apresenta uma lista de origens que, segundo o setor responsável pelo software, representam a trajetória do indivíduo antes de seu ingresso na Ordem. Não confunda esse registro com o treinamento recebido nesta unidade.</p>
+          <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA SELEÇÃO DE ORIGENS)</p>
+          <b>PROCEDIMENTO TÉCNICO:</b>
+          <p>Selecione UMA origem que corresponda à sua vida antes do recrutamento. Acadêmico, Criminoso, Atleta, Operário e outras classificações estão disponíveis. Caso nenhuma corresponda ao histórico, solicite autorização para registrar uma origem personalizada.</p>
+          <p><b>NOTA DO COMANDO:</b> Não existe uma segunda origem chamada “Espião”. A Unidade Eclipse fornecerá uma formação profissional separada. O campo de origem deve permanecer fiel ao histórico civil do agente.</p>
+
+          <h3>3. CLASSIFICAÇÃO OPERACIONAL (CLASSE E EXPOSIÇÃO)</h3>
+          <p>O terminal apresenta três classificações: Combatente, Especialista e Ocultista. Não reconheço a última nomenclatura e não autorizo discussões a respeito durante o expediente.</p>
+          <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA SELEÇÃO DE CLASSE E NEX)</p>
+          <b>PROCEDIMENTO TÉCNICO:</b>
+          <p>Selecione a classe correspondente ao treinamento e ao método de atuação do personagem. Informe o NEX indicado pelo Comando. A trilha fica disponível a partir de NEX 10%.</p>
+          <p><b>NOTA DO COMANDO:</b> O terminal calcula os recursos básicos a partir da classe, dos atributos e do NEX. Conferências e alterações excepcionais continuam sob responsabilidade do mestre de operação.</p>
+
+          <h3>4. QUADRO DE COMPETÊNCIAS (PERÍCIAS E FORMAÇÃO ECLIPSE)</h3>
+          <p>Nesta etapa, o sistema solicita o registro das competências adquiridas antes e durante o serviço. A lista parece maior do que a tabela administrativa que recebi, mas o departamento técnico insiste que a importação está correta.</p>
+          <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA LISTA DE PERÍCIAS E DA FORMAÇÃO ECLIPSE)</p>
+          <b>PROCEDIMENTO TÉCNICO:</b>
+          <p>Registre as perícias concedidas pela origem e pela classe, além das escolhas previstas para seu Intelecto. Os graus Veterano e Expert dependem dos avanços de treinamento liberados pelo NEX.</p>
+          <p><b>FORMAÇÃO ECLIPSE:</b> Todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre as alternativas apresentadas pelo terminal. Caso já possua treinamento em uma delas, selecione outra. Estes três treinamentos são profissionais e não substituem origem, classe ou trilha.</p>
+          <p>A Unidade Eclipse também exige uma especialização profissional: Fantasma, Diplomata ou Engenheiro de Campo. Todos os recrutas iniciam no Grau Operacional II. Esse grau não possui relação com o NEX.</p>
+
+          <h3>5. DOCUMENTAÇÃO DE COBERTURA (HISTÓRIA)</h3>
+          <p>O sistema apresentará um campo de texto livre. Não utilize este espaço para escrever biografias desnecessárias.</p>
+          <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA ÁREA DE HISTÓRIA/ANOTAÇÕES)</p>
+          <b>PROCEDIMENTO TÉCNICO:</b>
+          <p>Neste campo, você deve redigir uma CARTA FORMAL AOS SUPERIORES detalhando a identidade falsa que você pretende usar na Alemanha.</p>
+          <p>Informe o Nome Falso. Informe a Profissão de Fachada. Informe a Nacionalidade da Cobertura.</p>
+          <p><b>Atenção:</b> Uma vez que você envie esses dados na carta, o programa cuidará automaticamente da geração de passaportes falsos, vistos e documentação de suporte. Seja preciso. Se você errar a grafia do seu nome falso aqui, seus documentos virão errados e você será preso na fronteira.</p>
+
+          <h3>6. NOTA DE SISTEMA: ERROS DE INTERFACE (BUG)</h3>
+          <p>Durante o processo, é possível que você visualize abas ou botões rotulados como “Rituais”, “Poderes”, “NEX” ou “Elementos”.</p>
+          <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DAS ABAS DE PODERES/RITUAIS RISCADAS)</p>
+          <b>AVISO DO DEPARTAMENTO TÉCNICO:</b>
+          <p>O software C.R.I.S. utiliza um código-fonte adaptado que apresenta instabilidades visuais. Esses botões são resquícios de programação (“bugs”) sem função real.</p>
+          <p>O Protocolo Sentinela opera com ciência e fatos. Ignore qualquer menu que sugira capacidades paranormais ou místicas. Isso é apenas lixo de código.</p>
+          <p><b>FIM DO PROTOCOLO.</b></p>
+          <p>Revise seus dados. Se estiverem corretos, finalize o registro. Aguarde a emissão da credencial.</p>
+          <p class="memo-signature">Cnel. Vance<br>Comando Geral</p>
+        </div>
+      </article>
+
+      <article class="descriptive-directive panel-frame">
+        <span class="eyebrow">ANEXO / CAMPOS DESCRITIVOS</span>
+        <p>Até este ponto, você definiu os parâmetros técnicos do seu perfil operacional. O sistema agora solicita informações descritivas que não impactam diretamente cálculos, mas são essenciais para a consistência do seu registro e para a credibilidade da sua atuação em campo.</p>
+        <p>Os dados inseridos a seguir serão utilizados para identificação interna, relatórios posteriores e validação cruzada entre setores da Aliança. Informações vagas, contraditórias ou incoerentes geram ruído administrativo e comprometem operações futuras.</p>
+        <p>No campo <b>Personagem</b>, registre o <b>nome funcional da sua identidade de cobertura</b>. Este será o nome associado a você fora das dependências da Unidade Eclipse. Evite nomes excessivamente chamativos ou incompatíveis com sua nacionalidade declarada.</p>
+        <p>No campo <b>Aparência</b>, descreva de forma objetiva como você é percebido por terceiros. Foque em idade aparente, porte físico, postura, traços marcantes e vestimenta habitual. Não se trata de estética, mas de reconhecimento. Esta descrição será usada como referência em relatórios de contato e identificação visual.</p>
+        <p>No campo <b>Personalidade</b>, registre padrões comportamentais observáveis. Como você reage sob pressão, como se comunica, como lida com autoridade e risco. Evite adjetivos vagos. Prefira características que possam ser percebidas por outros agentes e civis durante interações prolongadas.</p>
+        <p>No campo <b>Histórico</b>, insira apenas informações relevantes para sustentar sua identidade. Formação, trajetória profissional, deslocamentos e vínculos plausíveis. Este não é um espaço para confissões pessoais. Tudo o que constar aqui deve ser defensável sob questionamento externo.</p>
+        <p>No campo <b>Objetivo</b>, declare de forma clara por que sua identidade está vinculada à Ordem e por que você aceita participar das operações.</p>
+      </article>
+
+      <section class="visual-reference-grid">
+        <div><div class="reference-heading"><span>GABARITO VISUAL / ARQUIVO DE VANCE</span><b>FIG. 01</b></div><img src="assets/referencias/gabarito-ficha.png" alt="Captura de referência da ficha de agente, mostrando atributos e perícias"><p>Registro de atributos e quadro de perícias utilizado como referência visual.</p></div>
+        <div><div class="reference-heading"><span>GABARITO VISUAL / ARQUIVO DE VANCE</span><b>FIG. 02</b></div><img src="assets/referencias/gabarito-descricao.png" alt="Captura de referência da etapa de descrição do agente"><p>Registro de aparência, personalidade, histórico e objetivo.</p></div>
+      </section>
+      <div class="manual-footer"><span>PROTOCOLO SENTINELA / D.L.R.</span><span>DOCUMENTO INTERNO · 28.08.1939</span><a href="#" data-return-builder>INICIAR DIGITALIZAÇÃO ↗</a></div>
+    </section>
+
+    <footer class="cris-footer"><span>PROTOCOLO SENTINELA <i>／</i> SISTEMA C.R.I.S.</span><span>REDE DA ALIANÇA <i>／</i> DIRETORIA DE LOGÍSTICA E REGISTRO</span><span>1939 · UNIDADE ECLIPSE</span></footer>
+  </main>
+
+  <section id="print-dossier" aria-hidden="true"></section>
+  <div id="cris-toast" class="cris-toast" role="status" aria-live="polite"></div>
+  <script type="module" src="cris.js"></script>
+</body>
+</html>
