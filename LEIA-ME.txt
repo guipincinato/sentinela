@@ -31,4 +31,5 @@ NOTA CARTOGRÁFICA
 A carta SVG original foi mantida e sua atribuição ao HistoricalMapChart/MapChart foi preservada no próprio mapa.
 
 ATUALIZAÇÃO DO C.R.I.S. — ORDEM PARANORMAL + FORMAÇÃO ECLIPSE
+O personagem começa em NEX 0% como Mundano, usando PV 8 + Vigor, PE 1 + Presença, SAN 8, proficiência com armas simples, Empenho e 1 + Intelecto perícias à escolha além das duas da origem. Em NEX 5%, escolhe uma futura classe, mas continua Mundano até concluir treinamento com um agente de NEX 20% ou superior; ao concluir, recebe +1 atributo (máximo 3 nesse momento) e os benefícios iniciais da classe.
 Consulte README_C.R.I.S._ORDEM_ECLIPSE.md para as novas etapas, regras implementadas, limites da versão e configuração do Firebase.

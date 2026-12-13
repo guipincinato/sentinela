@@ -6,12 +6,12 @@
 - Mantido o cadastro por ID individual, sem conta, e-mail ou senha de jogador.
 - Preservadas as fichas antigas: registros anteriores continuam recuperáveis e seus dados legados são conservados durante a migração para o novo esquema.
 - O criador de personagem agora separa as regras de Ordem Paranormal da formação profissional da Unidade Eclipse.
-- Classe: Combatente, Especialista ou Ocultista.
-- Origem: escolha entre as origens listadas, com opção de origem personalizada e seleção das perícias associadas.
-- NEX: seleção entre 5% e 99%, trilha disponível a partir de 10% e campos para registrar os avanços de atributo em 20%, 50%, 80% e 95%.
-- Atributos iniciais: distribuição base com 4 pontos, valor inicial 1, possibilidade de reduzir um atributo a 0 para recuperar um ponto e limite inicial 3.
-- Perícias: lista de 28 perícias, seleção de treinamento e visualização da progressão Treinado / Veterano / Expert.
-- Recursos calculados: PV, PE, Sanidade e limite de PE por rodada, a partir da classe, NEX, Vigor e Presença.
+- Classe: Mundano em NEX 0%. Ao alcançar NEX 5%, o jogador escolhe a futura classe (Combatente, Especialista ou Ocultista), mas continua Mundano até concluir treinamento com um agente de NEX 20% ou superior. O mestre determina a duração do treinamento.
+- Origem: catálogo com origens da tabela base e do suplemento anexado; sorteio automático pela tabela base 2d20, preenchimento de perícias e nome do poder da origem, com seleção manual para Amnésico, Profetizado e origem personalizada.
+- NEX: começa em 0% (ajuste da campanha), com seleção de 5% a 99%, trilha disponível a partir de 10% e avanços de atributo em 20%, 50%, 80% e 95%.
+- Atributos iniciais: todos começam em 1; Mundano recebe 3 pontos para distribuir, pode reduzir apenas um atributo para 0 para recuperar 1 ponto e tem limite 3 na criação. Ao concluir o treinamento em NEX 5%, recebe +1 em um atributo (máximo 3 nesse momento).
+- Perícias: em NEX 0%, o Mundano recebe as duas perícias da origem mais 1 + Intelecto perícias à escolha. Após concluir o treinamento, a transição concede: Combatente — Fortitude ou Reflexos e Luta ou Pontaria; Especialista — seis perícias à escolha; Ocultista — Ocultismo, Vontade e duas perícias à escolha. As perícias escolhidas como Mundano são mantidas. As escolhas são geradas dinamicamente, sem duplicidades.
+- Recursos calculados: em NEX 0%, Mundano tem PV 8 + Vigor, PE 1 + Presença, SAN 8 e não utiliza limite de PE por rodada; possui proficiência com armas simples e a habilidade Empenho (+2 em um teste de perícia gastando 1 PE). Após treinamento, recebe os benefícios iniciais da classe escolhida e passa aos cálculos normais de PV, PE, SAN e limite de PE por rodada.
 - Formação Eclipse: Enganação, Furtividade e uma terceira perícia elegível, sem duplicar treinamentos da origem/classe.
 - Grau Operacional inicial GO II, independente do NEX.
 - Especializações Fantasma, Diplomata e Engenheiro de Campo, com três habilidades próprias cada e visualização das habilidades bloqueadas/desbloqueadas pelo GO.
@@ -23,7 +23,7 @@
 
 O memorando do Coronel A. Vance permanece dentro da aba **Diretriz do Comando**. A seção que descreve “Rituais”, “Poderes”, “NEX” e “Elementos” como erros de interface foi mantida deliberadamente. O formulário, por outro lado, passou a registrar esses dados de verdade. A contradição é intencional e faz parte da narrativa do site.
 
-As instruções antigas que exigiam uma origem Espião, classe Mundano e dez perícias foram adaptadas no memorando para refletir a nova regra: origem civil livre, classe normal de Ordem Paranormal e formação Eclipse separada.
+A origem permanece ligada ao histórico civil. Mundano é a classe inicial oficial da regra opcional de personagem NEX 0%; a futura classe só entra em vigor após o treinamento. A Formação Eclipse é uma camada profissional separada.
 
 ## Limites desta entrega
 
@@ -52,3 +52,11 @@ As listas de classes, origens, trilhas, perícias e fórmulas estão montadas co
 ## Importante
 
 O material é uma ferramenta de fã, sem vínculo ou endosso oficial. A licença da comunidade de Ordem Paranormal permite fichas virtuais e conteúdo de fã, mas não permite reproduzir textos dos livros; por isso esta versão usa termos de regras e campos próprios, deixando os textos integrais de poderes e rituais para cadastro a partir da referência da campanha.
+
+
+## Automatização da criação
+
+- O botão **Sortear origem / 2d20** utiliza as faixas da tabela base de origens fornecida nos materiais anexados. As origens do suplemento aparecem no catálogo e podem ser escolhidas manualmente.
+- A origem preenche suas duas perícias e o nome do poder correspondente quando essas informações estão definidas no material de referência. Amnésico exige seleção de duas perícias com o mestre; Profetizado recebe Vontade e uma segunda perícia relacionada à premonição; origens personalizadas exigem aprovação do mestre.
+- Em NEX 0%, o personagem é Mundano: PV 8 + Vigor, PE 1 + Presença, SAN 8, proficiência com armas simples e Empenho (1 PE para +2 em um teste de perícia). Recebe 1 + Intelecto perícias à escolha, além das duas da origem.
+- Ao alcançar NEX 5%, o jogador escolhe uma futura classe, mas continua Mundano até concluir o treinamento com um agente de NEX 20% ou superior. O mestre determina a duração. Ao concluir, recebe +1 atributo (máximo 3 nesse momento) e os benefícios iniciais da classe. As escolhas de perícias da transição são geradas automaticamente e não repetem origem ou perícias de Mundano.

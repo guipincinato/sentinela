@@ -63,8 +63,8 @@
             <!-- ETAPA 1 -->
             <section class="step-panel active" data-step-panel="1">
               <div class="step-title"><div><span class="step-kicker">ETAPA 01 / CALIBRAGEM FISIOLÓGICA</span><h2>Atributos</h2></div><span class="step-index">01—07</span></div>
-              <p class="step-intro">O primeiro passo é o registro das suas capacidades físicas e mentais atuais. O sistema exibe um diagrama pentagonal padrão.</p>
-              <div class="rule-callout"><b>PROCEDIMENTO TÉCNICO</b><p>O sistema inicia todos os recrutas com valor base 1. O Comando autorizou um adicional de 4 pontos para distribuição livre. Um atributo pode ser reduzido a 0 para recuperar 1 ponto de distribuição. O limite inicial registrado é 3. Um atributo pode ser reduzido a 0 para liberar um ponto adicional. Não tente inserir valores superiores; o sistema bloqueará a entrada.</p></div>
+              <p class="step-intro">O primeiro passo é registrar as capacidades físicas e mentais atuais de uma pessoa comum que ainda não recebeu treinamento de agente.</p>
+              <div class="rule-callout"><b>PROCEDIMENTO / PERSONAGEM NEX 0%</b><p>Todos os atributos começam em 1. Como Mundano, você recebe 3 pontos para distribuir, em vez de 4. Uma única vez, pode reduzir um atributo para 0 para recuperar 1 ponto adicional. Nenhum atributo pode ultrapassar 3 durante a criação. Ao concluir o treinamento de classe em NEX 5%, você recebe mais 1 ponto de atributo, também limitado a 3.</p></div>
               <div class="attribute-layout">
                 <div class="attribute-wheel" aria-label="Distribuição de atributos">
                   <div class="wheel-center"><small>VALOR</small><strong id="attribute-total">05</strong><span>/ 15</span></div>
@@ -76,7 +76,7 @@
                   <svg class="wheel-lines" viewBox="0 0 320 280" aria-hidden="true"><polygon points="160,22 297,122 244,270 76,270 23,122" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/><polygon points="160,65 250,130 216,230 104,230 70,130" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/></svg>
                 </div>
                 <div class="attribute-controls" id="attribute-controls">
-                  <div class="points-counter"><span>PONTOS ADICIONAIS DISPONÍVEIS</span><strong><b id="points-left">04</b><small> / 04</small></strong><div class="points-track"><i id="points-progress"></i></div></div>
+                  <div class="points-counter"><span>PONTOS DE CRIAÇÃO DISPONÍVEIS</span><strong><b id="points-left">03</b><small> / 03</small></strong><div class="points-track"><i id="points-progress"></i></div></div>
                   <div class="attribute-row" data-attribute="for"><div><b>FORÇA</b><small>FOR / CAPACIDADE FÍSICA</small></div><div class="stepper-control"><button type="button" data-attr-change="for" data-delta="-1" aria-label="Diminuir força">−</button><strong>1</strong><button type="button" data-attr-change="for" data-delta="1" aria-label="Aumentar força">+</button></div></div>
                   <div class="attribute-row" data-attribute="agi"><div><b>AGILIDADE</b><small>AGI / COORDENAÇÃO E REFLEXOS</small></div><div class="stepper-control"><button type="button" data-attr-change="agi" data-delta="-1" aria-label="Diminuir agilidade">−</button><strong>1</strong><button type="button" data-attr-change="agi" data-delta="1" aria-label="Aumentar agilidade">+</button></div></div>
                   <div class="attribute-row" data-attribute="int"><div><b>INTELECTO</b><small>INT / RACIOCÍNIO E CONHECIMENTO</small></div><div class="stepper-control"><button type="button" data-attr-change="int" data-delta="-1" aria-label="Diminuir intelecto">−</button><strong>1</strong><button type="button" data-attr-change="int" data-delta="1" aria-label="Aumentar intelecto">+</button></div></div>
@@ -84,34 +84,45 @@
                   <div class="attribute-row" data-attribute="vig"><div><b>VIGOR</b><small>VIG / RESISTÊNCIA E CONSTITUIÇÃO</small></div><div class="stepper-control"><button type="button" data-attr-change="vig" data-delta="-1" aria-label="Diminuir vigor">−</button><strong>1</strong><button type="button" data-attr-change="vig" data-delta="1" aria-label="Aumentar vigor">+</button></div></div>
                 </div>
               </div>
-              <p class="micro-note"><span>!</span> Distribua os pontos conforme sua aptidão real. Não haverá recalibragem posterior.</p>
+              <p class="micro-note"><span>!</span> Distribua os pontos conforme sua aptidão real. A distribuição inicial fica registrada; aumentos futuros devem ser lançados nos avanços de treinamento e NEX.</p>
             </section>
 
             <!-- ETAPA 2 / ORIGEM -->
             <section class="step-panel" data-step-panel="2">
               <div class="step-title"><div><span class="step-kicker">ETAPA 02 / HISTÓRICO DE FORMAÇÃO</span><h2>Origem</h2></div><span class="step-index">02—07</span></div>
               <p class="step-intro">“Preciso saber quem você era antes de receber o nosso convite. Não confunda sua profissão anterior com o treinamento que receberá aqui.” — Cnel. Vance</p>
-              <div class="rule-callout"><b>REGISTRO CIVIL / ORDEM PARANORMAL</b><p>A origem representa sua trajetória antes do contato com o paranormal. Escolha a que melhor corresponde ao histórico do personagem. A Formação Eclipse será registrada separadamente; ela não substitui nem ocupa o campo de origem.</p></div>
-              <div class="field-grid two-grid">
-                <div class="field-wrap"><label class="field-label" for="origin">ORIGEM</label><select id="origin" data-field="origin"><option value="">SELECIONE SUA ORIGEM</option>
-                  <option>Acadêmico</option><option>Agente de Saúde</option><option>Amnésico</option><option>Artista</option><option>Atleta</option><option>Chef</option><option>Criminoso</option><option>Cultista Arrependido</option><option>Desgarrado</option><option>Engenheiro</option><option>Executivo</option><option>Investigador</option><option>Lutador</option><option>Magnata</option><option>Mercenário</option><option>Militar</option><option>Operário</option><option>Policial</option><option>Religioso</option><option>Servidor Público</option><option>Teórico da Conspiração</option><option>T.I.</option><option>Trabalhador Rural</option><option>Trambiqueiro</option><option>Universitário</option><option>Vítima</option><option value="__custom">Outra / origem aprovada pelo mestre</option>
+              <div class="rule-callout"><b>REGISTRO CIVIL / ORDEM PARANORMAL</b><p>A origem representa sua trajetória antes do contato com o paranormal. Ao selecionar ou sortear uma origem, o C.R.I.S. preenche automaticamente as perícias treinadas e o nome do poder correspondente. As origens comunitárias do suplemento também estão disponíveis na lista. A Formação Eclipse será registrada separadamente.</p></div>
+              <div class="field-grid origin-control-grid">
+                <div class="field-wrap"><label class="field-label" for="origin">ORIGEM</label><select id="origin" data-field="origin">
+                  <option value="">SELECIONE SUA ORIGEM</option>
+                  <optgroup label="ORIGENS — TABELA BASE 2D20">
+                    <option>Acadêmico</option><option>Agente de Saúde</option><option>Amnésico</option><option>Artista</option><option>Atleta</option><option>Chef</option><option>Criminoso</option><option>Cultista Arrependido</option><option>Desgarrado</option><option>Engenheiro</option><option>Executivo</option><option>Investigador</option><option>Lutador</option><option>Magnata</option><option>Mercenário</option><option>Militar</option><option>Operário</option><option>Policial</option><option>Religioso</option><option>Servidor Público</option><option>Teórico da Conspiração</option><option>T.I.</option><option>Trabalhador Rural</option><option>Trambiqueiro</option><option>Universitário</option><option>Vítima</option>
+                  </optgroup>
+                  <optgroup label="ORIGENS — SUPLEMENTO / COMUNIDADE">
+                    <option>Amigo dos Animais</option><option>Astronauta</option><option>Chef do Outro Lado</option><option>Colegial</option><option>Cosplayer</option><option>Diplomata</option><option>Explorador</option><option>Experimento</option><option>Fanático por Criaturas</option><option>Fotógrafo</option><option>Inventor Paranormal</option><option>Jovem Místico</option><option>Legista do Turno da Noite</option><option>Mateiro</option><option>Mergulhador</option><option>Motorista</option><option>Nerd Entusiasta</option><option>Profetizado</option><option>Psicólogo</option><option>Repórter Investigativo</option>
+                  </optgroup>
+                  <option value="__custom">Outra / origem aprovada pelo mestre</option>
                 </select></div>
+                <div class="origin-randomizer">
+                  <button type="button" id="roll-origin" class="secondary-action">SORTEAR ORIGEM / 2D20</button>
+                  <p id="origin-roll-result" class="micro-note" aria-live="polite">Sorteio usa a tabela base 2d20. Origens do suplemento também podem ser escolhidas manualmente.</p>
+                </div>
                 <div class="field-wrap hidden" id="origin-custom-wrap"><label class="field-label" for="origin-custom">ESPECIFIQUE A ORIGEM</label><input id="origin-custom" data-field="originCustom" type="text" maxlength="100" placeholder="ORIGEM PERSONALIZADA"></div>
               </div>
               <div class="field-grid two-grid">
                 <div class="field-wrap"><label class="field-label" for="origin-skill-one">PERÍCIA DA ORIGEM / 01</label><select id="origin-skill-one" data-field="originSkillOne" class="skill-option-select"><option value="">SELECIONE</option></select></div>
                 <div class="field-wrap"><label class="field-label" for="origin-skill-two">PERÍCIA DA ORIGEM / 02</label><select id="origin-skill-two" data-field="originSkillTwo" class="skill-option-select"><option value="">SELECIONE</option></select></div>
               </div>
-              <div class="field-wrap"><label class="field-label" for="origin-power">PODER DA ORIGEM</label><input id="origin-power" data-field="originPower" maxlength="100" placeholder="NOME DO PODER CONCEDIDO PELA ORIGEM"></div>
+              <div class="field-wrap"><label class="field-label" for="origin-power">PODER DA ORIGEM</label><input id="origin-power" data-field="originPower" maxlength="100" placeholder="NOME DO PODER CONCEDIDO PELA ORIGEM"><small>O nome é preenchido automaticamente para as origens cadastradas. Você pode ajustar o registro quando o mestre autorizar.</small></div>
               <div class="field-wrap"><label class="field-label" for="origin-power-notes">REGISTRO / EFEITO DO PODER DE ORIGEM</label><textarea id="origin-power-notes" data-field="originPowerNotes" rows="3" maxlength="1200" placeholder="ANOTE O FUNCIONAMENTO E AS CONDIÇÕES DO PODER. O COMANDO CONFERIRÁ A REGRA."></textarea></div>
               <p class="micro-note"><span>!</span> Origens personalizadas e alterações na lista-base dependem de aprovação do mestre. Em caso de dúvida, não invente benefícios: registre o campo e solicite validação.</p>
             </section>
 
             <!-- ETAPA 3 / CLASSE E NEX -->
             <section class="step-panel" data-step-panel="3">
-              <div class="step-title"><div><span class="step-kicker">ETAPA 03 / CLASSIFICAÇÃO DE CAMPO</span><h2>Classe e NEX</h2></div><span class="step-index">03—07</span></div>
-              <p class="step-intro">“O campo de classificação foi projetado para outro sistema. Não reconheço essas três categorias. Marque a opção que descreve melhor sua aptidão e siga em frente; tratarei qualquer inconsistência como falha de interface.” — Cnel. Vance</p>
-              <div class="rule-callout"><b>EVOLUÇÃO DE ATRIBUTOS / NEX</b><p>Os valores acima representam a distribuição inicial. Nos marcos NEX 20%, 50%, 80% e 95%, registre o atributo aprimorado em cada avanço. O limite final é 5. O sistema habilita somente os marcos já alcançados.</p></div>
+              <div class="step-title"><div><span class="step-kicker">ETAPA 03 / CLASSIFICAÇÃO DE CAMPO</span><h2>NEX e classe</h2></div><span class="step-index">03—07</span></div>
+              <p class="step-intro">Todo personagem começa como Mundano em NEX 0%. Ao chegar a NEX 5%, escolhe sua futura classe; ela só se torna efetiva após treinamento com um agente experiente.</p>
+              <div class="rule-callout"><b>EVOLUÇÃO DE ATRIBUTOS / NEX</b><p>O Mundano começa com 3 pontos de distribuição. Ao concluir o treinamento de classe em NEX 5%, recebe +1 atributo (máximo 3 nesse momento). Depois, nos marcos NEX 20%, 50%, 80% e 95%, registre um aumento de atributo em cada avanço. O limite final é 5.</p></div>
               <div class="field-grid two-grid attribute-advancement-grid">
                 <div class="field-wrap"><label class="field-label" for="attribute-boost-20">NEX 20% / AUMENTO</label><select id="attribute-boost-20" data-field="attributeBoost20"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
                 <div class="field-wrap"><label class="field-label" for="attribute-boost-50">NEX 50% / AUMENTO</label><select id="attribute-boost-50" data-field="attributeBoost50"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
@@ -120,19 +131,30 @@
               </div>
               <p id="attribute-advancement-feedback" class="micro-note"><span>!</span> Os avanços de atributo são habilitados conforme o NEX informado.</p>
               <div class="field-grid two-grid">
-                <div class="field-wrap"><label class="field-label" for="character-class">CLASSE</label><select id="character-class" data-field="characterClass"><option value="">SELECIONE A CLASSE</option><option>Combatente</option><option>Especialista</option><option>Ocultista</option></select></div>
-                <div class="field-wrap"><label class="field-label" for="nex">NÍVEL DE EXPOSIÇÃO PARANORMAL (NEX)</label><select id="nex" data-field="nex"><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option><option value="40">40%</option><option value="45">45%</option><option value="50">50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></div>
+                <div class="field-wrap"><label class="field-label" for="nex">NÍVEL DE EXPOSIÇÃO PARANORMAL (NEX)</label><select id="nex" data-field="nex"><option value="0" selected>0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option><option value="40">40%</option><option value="45">45%</option><option value="50">50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select><small>O personagem começa em NEX 0%.</small></div>
+                <div class="field-wrap"><label class="field-label" for="character-class">CLASSE ATUAL / FUTURA</label><select id="character-class" data-field="characterClass" disabled><option value="">SELECIONE A CLASSE</option><option value="Mundano">Mundano</option><option>Combatente</option><option>Especialista</option><option>Ocultista</option></select></div>
+              </div>
+              <p id="class-availability-note" class="micro-note class-availability-note class-locked-note" aria-live="polite"><span>!</span> NEX 0%: classe Mundano. A escolha de classe será liberada em NEX 5%.</p>
+              <p id="class-transition-benefits-note" class="micro-note class-benefits-note" aria-live="polite">MUNDANO: proficiência com armas simples. Empenho: gaste 1 PE para receber +2 em um teste de perícia.</p>
+              <div id="class-transition-panel" class="class-transition-panel hidden">
+                <div class="rule-callout"><b>TRANSIÇÃO DE MUNDANO PARA AGENTE</b><p>Ao alcançar NEX 5%, escolha a classe que deseja seguir. Você continua usando as regras de Mundano até concluir o treinamento com um agente de NEX 20% ou superior. Ao concluir, recebe +1 atributo (máximo 3) e os benefícios iniciais da classe escolhida. O mestre determina a duração do treinamento.</p></div>
+                <div class="field-grid two-grid">
+                  <div class="field-wrap"><label class="field-label" for="class-training-status">STATUS DO TREINAMENTO</label><select id="class-training-status" data-field="mundaneTrainingStatus"><option value="PENDENTE">PENDENTE</option><option value="CONCLUIDO">CONCLUÍDO</option><option value="NAO_APLICAVEL">NÃO APLICÁVEL</option></select></div>
+                  <div class="field-wrap"><label class="field-label" for="training-attribute">ATRIBUTO RECEBIDO AO TREINAR</label><select id="training-attribute" data-field="trainingAttribute"><option value="">SELECIONE O ATRIBUTO (+1)</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
+                  <div class="field-wrap"><label class="field-label" for="training-mentor">AGENTE RESPONSÁVEL PELO TREINAMENTO</label><input id="training-mentor" data-field="trainingMentor" maxlength="100" placeholder="NOME DO AGENTE EXPERIENTE"></div>
+                  <div class="field-wrap"><label class="field-label" for="training-mentor-nex">NEX DO INSTRUTOR</label><input id="training-mentor-nex" data-field="trainingMentorNex" type="number" min="20" max="99" step="1" placeholder="MÍNIMO 20%"></div>
+                </div>
               </div>
               <div id="combatant-required-skills" class="field-grid two-grid hidden">
                 <div class="field-wrap"><label class="field-label" for="class-required-one">COMBATENTE / ESCOLHA 01</label><select id="class-required-one" data-field="classRequiredOne"><option>Luta</option><option>Pontaria</option></select></div>
                 <div class="field-wrap"><label class="field-label" for="class-required-two">COMBATENTE / ESCOLHA 02</label><select id="class-required-two" data-field="classRequiredTwo"><option>Fortitude</option><option>Reflexos</option></select></div>
               </div>
               <div class="field-grid two-grid">
-                <div class="field-wrap"><label class="field-label" for="class-trail">TRILHA</label><select id="class-trail" data-field="classTrail"><option value="">SELECIONE A CLASSE PRIMEIRO</option></select><small>A trilha é escolhida a partir de NEX 10%. Em NEX 5%, deixe em branco.</small></div>
+                <div class="field-wrap"><label class="field-label" for="class-trail">TRILHA</label><select id="class-trail" data-field="classTrail"><option value="">TRILHA DISPONÍVEL A PARTIR DE NEX 10%</option></select><small>A trilha é escolhida a partir de NEX 10%, depois da definição da classe.</small></div>
                 <div class="field-wrap"><label class="field-label" for="class-power">PODER / HABILIDADE DE CLASSE</label><input id="class-power" data-field="classPower" maxlength="120" placeholder="REGISTRE O PODER OU HABILIDADE SELECIONADA"></div>
               </div>
               <div class="stat-summary" id="class-stat-summary" aria-live="polite"><div><span>PONTOS DE VIDA</span><b id="class-pv">—</b></div><div><span>PONTOS DE ESFORÇO</span><b id="class-pe">—</b></div><div><span>SANIDADE</span><b id="class-san">—</b></div><div><span>PE / RODADA</span><b id="class-pe-round">—</b></div></div>
-              <p class="micro-note"><span>!</span> Valores calculados como referência a partir da classe, NEX, Vigor e Presença. Poderes, trilhas, Transcender e alterações concedidas pelo mestre podem modificar estes números; confira o valor final com o Comando.</p>
+              <p class="micro-note"><span>!</span> Enquanto Mundano, os valores são PV 8 + Vigor, PE 1 + Presença e SAN 8. O limite de PE por rodada não se aplica ao Mundano. Depois do treinamento, a ficha soma os benefícios de transição da classe escolhida. Poderes, trilhas, Transcender e alterações do mestre podem modificar os números.</p>
               <div class="field-wrap"><label class="field-label" for="class-notes">HABILIDADES DE CLASSE / TRILHA / EVOLUÇÃO</label><textarea id="class-notes" data-field="classNotes" rows="3" maxlength="1600" placeholder="REGISTRE AS HABILIDADES JÁ DESBLOQUEADAS E SEUS DETALHES. OS PRÉ-REQUISITOS DEVEM SER CONFERIDOS COM O MESTRE."></textarea></div>
               <div class="command-note"><span class="note-mark">NOTA DO COMANDO</span><p>Se aparecer um aviso sobre exposição paranormal, não o encaminhe ao setor de imprensa. O departamento técnico insiste que seja uma instabilidade de codificação. Eu não tenho tempo para discutir mais um relatório sobre “elementos”. — A. Vance</p></div>
             </section>
@@ -142,8 +164,17 @@
               <div class="step-title"><div><span class="step-kicker">ETAPA 04 / QUADRO DE COMPETÊNCIAS</span><h2>Perícias e Formação Eclipse</h2></div><span class="step-index">04—07</span></div>
               <p class="step-intro">“O sistema parece ter importado uma tabela de competências que não consta em nosso manual. Preencha conforme sua formação. O treinamento que oferecemos está logo abaixo; não misture os dois registros.” — Cnel. Vance</p>
               <div class="skill-counters"><div><span>TREINADAS</span><strong><b id="trained-count">00</b></strong></div><div><span>VETERANAS</span><strong><b id="veteran-count">00</b></strong></div><div><span>EXPERT</span><strong><b id="expert-count">00</b></strong></div></div>
-              <div class="skill-legend"><span>Registre todas as perícias recebidas pela origem e classe, além das escolhas livres. O sistema considera 28 perícias; o grau de treinamento deve respeitar seu NEX e a validação do mestre.</span></div><p id="training-rank-guidance" class="micro-note"><span>!</span> Selecione a classe e o NEX para consultar os avanços de Grau de Treinamento disponíveis.</p>
-              <div class="rule-callout"><b>DISTRIBUIÇÃO BASE / ORDEM PARANORMAL</b><p>Origem: duas perícias. Combatente: Luta ou Pontaria, Fortitude ou Reflexos, mais 1 + Intelecto. Especialista: 7 + Intelecto à escolha. Ocultista: Ocultismo e Vontade, mais 3 + Intelecto. O total não inclui os três treinamentos Eclipse abaixo.</p></div>
+              <div class="skill-legend"><span>O C.R.I.S. calcula as perícias da origem e as 1 + Intelecto do Mundano. As escolhas da futura classe só entram após o treinamento em NEX 5%.</span></div>
+              <div class="auto-skill-summary" aria-live="polite">
+                <div><span>ORIGEM</span><b id="origin-skill-qty">2</b><small>perícias</small></div>
+                <div><span>CLASSE</span><b id="class-skill-qty">0</b><small>perícias</small></div>
+                <div><span>TOTAL BASE</span><b id="expected-skill-qty">2</b><small>sem Formação Eclipse</small></div>
+              </div>
+              <div class="rule-callout"><b>PERÍCIAS DO MUNDANO E DA TRANSIÇÃO</b><p>Em NEX 0%, o Mundano recebe 1 + Intelecto perícias à escolha, além das duas da origem. Ao concluir o treinamento em NEX 5%, a transição concede: Combatente — Fortitude ou Reflexos e Luta ou Pontaria; Especialista — seis perícias à escolha; Ocultista — Ocultismo, Vontade e mais duas perícias à escolha. As perícias do Mundano são mantidas.</p></div>
+              <div id="mundano-extra-training" class="class-extra-training" aria-live="polite"><p>As perícias adicionais do Mundano serão geradas conforme Intelecto.</p></div>
+              <div id="class-extra-training" class="class-extra-training" aria-live="polite"><p>As perícias da classe futura são liberadas após o treinamento.</p></div>
+              <p id="training-rank-guidance" class="micro-note"><span>!</span> Os graus Veterano e Expert são liberados conforme o NEX.</p>
+              <div class="skill-list-heading"><b>GRAU DE TREINAMENTO / 28 PERÍCIAS</b><span>Os campos refletem a origem, o Mundano e, após o treinamento, a classe escolhida.</span></div>
               <div id="skill-list" class="skill-list" aria-label="Seleção de perícias"></div>
               <div class="rule-callout"><b>FORMAÇÃO ECLIPSE / TREINAMENTO UNIVERSAL</b><p>Todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre Crime, Investigação, Percepção, Tecnologia, Diplomacia, Intuição e Profissão. Se o agente já possuir treinamento em uma perícia concedida, deverá substituí-la por outra elegível. Não duplique nem rebaixe treinamento anterior.</p></div>
               <div class="field-grid three-grid eclipse-training-grid">
@@ -216,7 +247,7 @@
               <div class="field-wrap"><label class="field-label" for="rituals">RITUAIS CONHECIDOS</label><textarea id="rituals" data-field="rituals" rows="6" maxlength="7000" placeholder="UM RITUAL POR BLOCO: NOME, ELEMENTO, CÍRCULO, EXECUÇÃO, ALCANCE, ALVO, DURAÇÃO, RESISTÊNCIA, CUSTO E APRIMORAMENTOS."></textarea></div>
               <div class="field-grid two-grid">
                 <div class="field-wrap"><label class="field-label" for="weapons">ARMAS E ATAQUES</label><textarea id="weapons" data-field="weapons" rows="4" maxlength="3000" placeholder="ARMA / TESTE / DANO / CRÍTICO / ALCANCE / MUNIÇÃO"></textarea></div>
-                <div class="field-wrap"><label class="field-label" for="equipment">PROTEÇÕES E EQUIPAMENTO</label><textarea id="equipment" data-field="equipment" rows="4" maxlength="3000" placeholder="ITEM / CATEGORIA / ESPAÇOS / ESTADO / OBSERVAÇÕES"></textarea></div>
+                <div class="field-wrap"><label class="field-label" for="equipment">PROTEÇÕES E EQUIPAMENTO</label><textarea id="equipment" data-field="equipment" rows="4" maxlength="3000" placeholder="ITEM / CATEGORIA / ESPAÇOS / ESTADO / OBSERVAÇÕES"></textarea><small>Em NEX 0% / Mundano, não use patentes: escolha um item de categoria I e quantos itens de categoria 0 fizerem sentido para sua origem. Registre somente itens plausíveis para a vida civil.</small></div>
               </div>
               <div class="field-wrap"><label class="field-label" for="paranormal-notes">OBSERVAÇÕES / RESTRIÇÕES DO COMANDO</label><textarea id="paranormal-notes" data-field="paranormalNotes" rows="3" maxlength="1800" placeholder="INFORMAÇÕES ADICIONAIS, LIMITAÇÕES OU CLASSIFICAÇÃO DE SIGILO."></textarea></div>
               <div class="micro-note"><span>!</span> O terminal contém campos para classe, trilha, perícias, recursos, poderes, rituais, armas e equipamento. O catálogo integral de rituais, poderes, habilidades e itens será preenchido a partir da referência de regras usada pela mesa. Nenhum efeito foi inventado ou copiado de livro.</div>
@@ -238,7 +269,7 @@
             <h2 id="preview-name">AGENTE NÃO IDENTIFICADO</h2>
             <p id="preview-player">RESPONSÁVEL: NÃO INFORMADO</p>
             <div class="preview-separator"></div>
-            <div class="preview-line"><span>CLASSE / NEX</span><b id="preview-class">PENDENTE / 5%</b></div>
+            <div class="preview-line"><span>CLASSE / NEX</span><b id="preview-class">PENDENTE / 0%</b></div>
             <div class="preview-line"><span>ORIGEM</span><b id="preview-origin">PENDENTE</b></div>
             <div class="preview-line"><span>FORMAÇÃO</span><b id="preview-eclipse">PENDENTE</b></div>
             <div class="preview-line"><span>PERÍCIAS</span><b id="preview-skills">00 REGISTRADAS</b></div>
@@ -291,9 +322,9 @@
           <p>O primeiro passo é o registro das suas capacidades físicas e mentais atuais. O sistema exibe um diagrama pentagonal padrão.</p>
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA TELA DE ATRIBUTOS)</p>
           <b>PROCEDIMENTO TÉCNICO:</b>
-          <p>O sistema inicia todos os recrutas com valor base 1. O Comando autorizou um adicional de 4 pontos para distribuição livre. Um atributo pode ser reduzido a 0 para recuperar 1 ponto de distribuição.</p>
+          <p>O sistema inicia todos os atributos com valor 1. Como Mundano, o agente recebe 3 pontos para distribuir. Uma única vez, pode reduzir um atributo para 0 para recuperar 1 ponto de distribuição. O limite inicial é 3 em cada atributo.</p>
           <p><b>TRAVA DE SEGURANÇA:</b> O limite inicial registrado é 3. Um atributo pode ser reduzido a 0 para liberar um ponto adicional. Não tente inserir valores superiores; o sistema bloqueará a entrada.</p>
-          <p>Distribua os pontos conforme sua aptidão real. Não haverá recalibragem posterior.</p>
+          <p>Distribua os pontos conforme sua aptidão real. A distribuição inicial fica registrada; aumentos futuros devem ser lançados nos avanços de treinamento e NEX.</p>
 
           <h3>2. REGISTRO DE ORIGEM (HISTÓRICO CIVIL)</h3>
           <p>O formulário apresenta uma lista de origens que, segundo o setor responsável pelo software, representam a trajetória do indivíduo antes de seu ingresso na Ordem. Não confunda esse registro com o treinamento recebido nesta unidade.</p>
@@ -306,14 +337,14 @@
           <p>O terminal apresenta três classificações: Combatente, Especialista e Ocultista. Não reconheço a última nomenclatura e não autorizo discussões a respeito durante o expediente.</p>
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA SELEÇÃO DE CLASSE E NEX)</p>
           <b>PROCEDIMENTO TÉCNICO:</b>
-          <p>Selecione a classe correspondente ao treinamento e ao método de atuação do personagem. Informe o NEX indicado pelo Comando. A trilha fica disponível a partir de NEX 10%.</p>
-          <p><b>NOTA DO COMANDO:</b> O terminal calcula os recursos básicos a partir da classe, dos atributos e do NEX. Conferências e alterações excepcionais continuam sob responsabilidade do mestre de operação.</p>
+          <p>Em NEX 0%, o personagem utiliza a classe Mundano: PV 8 + Vigor, PE 1 + Presença, SAN 8, perícias treinadas iguais a 1 + Intelecto e proficiência com armas simples. Sua habilidade é Empenho: gaste 1 PE para receber +2 em um teste de perícia. Ao chegar a NEX 5%, escolha a futura classe, mas continue usando Mundano até concluir treinamento com um agente de NEX 20% ou superior.</p>
+          <p><b>NOTA DO COMANDO:</b> Ao concluir o treinamento, registre o instrutor, seu NEX e o atributo adicional recebido. A ficha então aplica os benefícios iniciais de Combatente, Especialista ou Ocultista. A trilha fica disponível a partir de NEX 10%, após a conclusão do treinamento.</p>
 
           <h3>4. QUADRO DE COMPETÊNCIAS (PERÍCIAS E FORMAÇÃO ECLIPSE)</h3>
           <p>Nesta etapa, o sistema solicita o registro das competências adquiridas antes e durante o serviço. A lista parece maior do que a tabela administrativa que recebi, mas o departamento técnico insiste que a importação está correta.</p>
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA LISTA DE PERÍCIAS E DA FORMAÇÃO ECLIPSE)</p>
           <b>PROCEDIMENTO TÉCNICO:</b>
-          <p>Registre as perícias concedidas pela origem e pela classe, além das escolhas previstas para seu Intelecto. Os graus Veterano e Expert dependem dos avanços de treinamento liberados pelo NEX.</p>
+          <p>Em NEX 0%, registre as duas perícias da origem e mais 1 + Intelecto perícias escolhidas para Mundano. A classe futura só concede suas perícias após o treinamento estar concluído: Combatente recebe uma perícia do par Fortitude/Reflexos e uma do par Luta/Pontaria; Especialista recebe seis perícias; Ocultista recebe Ocultismo, Vontade e mais duas perícias. Os graus Veterano e Expert dependem dos avanços de treinamento liberados pelo NEX.</p>
           <p><b>FORMAÇÃO ECLIPSE:</b> Todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre as alternativas apresentadas pelo terminal. Caso já possua treinamento em uma delas, selecione outra. Estes três treinamentos são profissionais e não substituem origem, classe ou trilha.</p>
           <p>A Unidade Eclipse também exige uma especialização profissional: Fantasma, Diplomata ou Engenheiro de Campo. Todos os recrutas iniciam no Grau Operacional II. Esse grau não possui relação com o NEX.</p>
 
