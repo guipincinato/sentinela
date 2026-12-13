@@ -33,7 +33,7 @@
 @media(max-width:1050px){.cris-session-controls{order:4;width:100%;justify-content:flex-end;border-top:1px solid #333;padding-top:7px}.cris-topbar{height:auto;min-height:76px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.cris-nav{margin-left:auto}}
 @media(max-width:620px){.cris-session-controls{justify-content:space-between}.cris-topbar{gap:10px}#cris-session-user{max-width:65vw}}
 
-/* C.R.I.S. / recuperação por credencial individual */
+/* A.R.C.A. / recuperação por credencial individual */
 .issued-id-panel{padding:0 14px 13px;border-color:#777064;background:linear-gradient(145deg,#242526,#171819)}
 .issued-id-value{display:block;margin:12px 0 8px;padding:11px 8px;background:#101112;border:1px solid #645d51;color:#e2d8c8;text-align:center;font:700 14px var(--mono);letter-spacing:.45px;overflow-wrap:anywhere;line-height:1.7}
 .issued-id-panel p{margin:0 0 10px;color:#8f897f;font-size:13px;line-height:1.65}
@@ -47,7 +47,7 @@
 @media(max-width:760px){.cris-session-controls{display:none}}
 
 
-/* Expansão C.R.I.S. / Ordem Paranormal + Formação Eclipse */
+/* Expansão A.R.C.A. / Ordem Paranormal + Formação Eclipse */
 .stat-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;padding:12px;border:1px solid #454647;background:#1b1c1d}
 .stat-summary>div{display:grid;gap:6px;padding:6px}.stat-summary span,.specialization-heading span{font:13px var(--mono);letter-spacing:.8px;color:#999184}.stat-summary b{font:600 20px var(--sans);color:#ddd5c8}
 .skill-counters{grid-template-columns:repeat(3,minmax(0,1fr))}.skill-row select{min-width:145px}.eclipse-training-grid{margin-top:14px}.eclipse-skill-select{width:100%}
@@ -58,7 +58,7 @@
 
 
 /* ================================================================
-   C.R.I.S. — CAMADA DE LEGIBILIDADE (dezembro/1939)
+   A.R.C.A. — CAMADA DE LEGIBILIDADE (dezembro/1939)
    Ajustes globais de leitura e interação. Paleta e identidade preservadas.
    ================================================================ */
 :root {
@@ -220,7 +220,7 @@
 .skill-counters strong { font-size: 22px; }
 
 
-/* C.R.I.S. — legibilidade e automatização da criação de personagem */
+/* A.R.C.A. — legibilidade e automatização da criação de personagem */
 .origin-control-grid {
   grid-template-columns: minmax(0, 1.25fr) minmax(230px, .75fr);
   align-items: end;
@@ -338,3 +338,101 @@
 .field-wrap select:disabled,.field-wrap input:disabled,.field-wrap textarea:disabled{opacity:.58;cursor:not-allowed}
 
 .class-benefits-note{margin:8px 0 14px;padding:10px 13px;border-left:2px solid #8b9b83;background:#20231f;color:#c8d0c0;line-height:1.65}
+
+/* Camadas inteligentes de perícias: Ordem, Espionagem e Formação Eclipse. */
+.layer-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #555149;
+  border-left: 3px solid #a38d6c;
+  background: linear-gradient(90deg, #292724, #1d1e1f);
+}
+.layer-heading > span:first-child {
+  color: #c4a982;
+  font: 12px var(--mono);
+  letter-spacing: 1px;
+}
+.layer-heading > b {
+  color: #e7e0d4;
+  font: 600 14px var(--sans);
+  letter-spacing: 1px;
+}
+.layer-heading .layer-total {
+  margin-left: auto;
+  color: #c8c0b3;
+  font: 12px var(--mono);
+  letter-spacing: .5px;
+}
+.spy-training-callout { border-left-color: #a38d6c; }
+.spy-training-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0 6px;
+}
+.spy-rank-card {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 7px 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #494a49;
+  background: #202122;
+}
+.spy-rank-card > div { display: grid; gap: 3px; }
+.spy-rank-card > div b { color: #e5dfd5; font: 13px var(--mono); letter-spacing: .8px; }
+.spy-rank-card > div small { color: #b7b0a4; font-size: 13px; }
+.spy-rank-number {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #766d5c;
+  color: #d9c6a8;
+  font: 13px var(--mono);
+}
+.spy-rank-card select {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #55534e;
+  border-radius: 0;
+  background: #111213;
+  color: #eee8de;
+  font: 14px var(--mono);
+}
+.spy-rank-expert { border-left: 3px solid #b89b78; }
+.spy-rank-veteran { border-left: 3px solid #858d7d; }
+.spy-rank-trained { border-left: 3px solid #697f85; }
+.consolidated-heading { margin-top: 28px; border-left-color: #93a18a; }
+.consolidated-heading > span:first-child { color: #b4c2a8; }
+.consolidated-note { border-left-color: #87967d; }
+.skill-source-detail { display: block; min-height: 14px; color: #a6a095; font-size: 11px; line-height: 1.35; letter-spacing: .25px; }
+.skill-row.selected-standard .skill-source-detail,
+.skill-row.selected-special .skill-source-detail { color: #c5bba9; }
+#eclipse-training-feedback { min-height: 20px; color: #bbc4b1; font-size: 13px; line-height: 1.5; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 620px) {
+  .spy-training-grid { grid-template-columns: 1fr; }
+  .layer-heading { gap: 7px; }
+  .layer-heading > b { flex-basis: calc(100% - 4px); }
+  .layer-heading .layer-total { margin-left: 0; }
+  .spy-rank-card { grid-template-columns: 32px minmax(0, 1fr); }
+}

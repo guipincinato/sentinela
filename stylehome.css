@@ -10,7 +10,7 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}.top-bar{height:76px;
 @media(max-width:460px){.top-nav .nav-back{display:none}.top-nav{gap:0}.heading-metrics span{font-size:13px}.registry-list{grid-template-columns:1fr}.side-column{grid-template-columns:1fr}.registry-card{grid-column:auto}.map-viewport{min-height:310px}.map-svg-wrap{inset:35px 9px 38px}.map-bottomline span:last-child{display:none}.map-panel{padding:10px}.map-coordinates{display:none}}
 
 
-/* Atalho do C.R.I.S. integrado ao mapa, sem ocupar a coluna de dossiês. */
+/* Atalho do A.R.C.A. integrado ao mapa, sem ocupar a coluna de dossiês. */
 .map-cris-launch{
   position:absolute;
   z-index:6;

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101112">
-  <title>Sistema C.R.I.S. — Protocolo Sentinela</title>
+  <title>A.R.C.A. — Protocolo Sentinela</title>
   <link rel="stylesheet" href="cris.css">
 </head>
 <body class="cris-page">
@@ -16,7 +16,7 @@
     <div class="topbar-center"><span class="signal-dot"></span> ARQUIVO CENTRAL <i></i> CICLO 1939</div>
     <nav class="cris-nav">
       <a href="home.html">← PAINEL GLOBAL</a>
-      <span class="nav-current">SISTEMA C.R.I.S.</span>
+      <span class="nav-current">ARQUIVO A.R.C.A.</span>
     </nav>
     <div class="cris-session-controls">
       <span id="cris-session-user">ACESSO POR ID / SEM CONTA</span>
@@ -27,10 +27,10 @@
     <section class="cris-heading">
       <div>
         <div class="eyebrow"><span></span> UNIDADE ECLIPSE / REGISTRO DE PESSOAL / NÍVEL 01</div>
-        <h1>SISTEMA <em>C.R.I.S.</em></h1>
-        <p>Terminal de digitalização e recuperação de perfis operacionais da Aliança. O acesso é feito por ID individual, sem contas ou senhas.</p>
+        <h1>ARQUIVO <em>A.R.C.A.</em></h1>
+        <p><b>Arquivo de Registro e Controle de Agentes.</b> Um instrumento administrativo da Diretoria de Logística e Registro. O arquivo conserva o que o Comando e o agente definirem; não substitui a conversa, a orientação ou a aprovação do perfil.</p>
       </div>
-      <div class="heading-seal"><span>CRIS</span><b>1939</b></div>
+      <div class="heading-seal"><span>ARCA</span><b>1939</b></div>
     </section>
 
     <section class="command-strip" aria-label="Comunicado do Comando">
@@ -52,7 +52,7 @@
             <button type="button" class="step-chip active" data-go-step="1"><b>01</b><span>ATRIBUTOS</span></button>
             <button type="button" class="step-chip" data-go-step="2"><b>02</b><span>ORIGEM</span></button>
             <button type="button" class="step-chip" data-go-step="3"><b>03</b><span>CLASSE / NEX</span></button>
-            <button type="button" class="step-chip" data-go-step="4"><b>04</b><span>PERÍCIAS / ECLIPSE</span></button>
+            <button type="button" class="step-chip" data-go-step="4"><b>04</b><span>FORMAÇÃO / PERÍCIAS</span></button>
             <button type="button" class="step-chip" data-go-step="5"><b>05</b><span>COBERTURA</span></button>
             <button type="button" class="step-chip" data-go-step="6"><b>06</b><span>DESCRIÇÃO</span></button>
             <button type="button" class="step-chip" data-go-step="7"><b>07</b><span>REGISTROS</span></button>
@@ -63,8 +63,8 @@
             <!-- ETAPA 1 -->
             <section class="step-panel active" data-step-panel="1">
               <div class="step-title"><div><span class="step-kicker">ETAPA 01 / CALIBRAGEM FISIOLÓGICA</span><h2>Atributos</h2></div><span class="step-index">01—07</span></div>
-              <p class="step-intro">O primeiro passo é registrar as capacidades físicas e mentais atuais de uma pessoa comum que ainda não recebeu treinamento de agente.</p>
-              <div class="rule-callout"><b>PROCEDIMENTO / PERSONAGEM NEX 0%</b><p>Todos os atributos começam em 1. Como Mundano, você recebe 3 pontos para distribuir, em vez de 4. Uma única vez, pode reduzir um atributo para 0 para recuperar 1 ponto adicional. Nenhum atributo pode ultrapassar 3 durante a criação. Ao concluir o treinamento de classe em NEX 5%, você recebe mais 1 ponto de atributo, também limitado a 3.</p></div>
+              <p class="step-intro">“Vamos começar pelo que você tem, não pelo que gostaria de ter. Todos partem do mesmo valor inicial. O Comando autorizou quatro pontos adicionais; distribua-os de acordo com as aptidões que pretende levar para campo. Não tente transformar um recruta em atleta olímpico no papel.” — Cnel. A. Vance</p>
+              <div class="rule-callout"><b>PROCEDIMENTO / PERSONAGEM NEX 0%</b><p>Todos os atributos começam em 1. Por determinação do Comando, você recebe 4 pontos adicionais para distribuir livremente. Uma única vez, pode reduzir um atributo para 0 para recuperar 1 ponto de distribuição. Nenhum atributo pode ultrapassar 3 durante a criação. Ao concluir o treinamento de classe em NEX 5%, você recebe mais 1 ponto de atributo, também limitado a 3 nesse momento.</p></div>
               <div class="attribute-layout">
                 <div class="attribute-wheel" aria-label="Distribuição de atributos">
                   <div class="wheel-center"><small>VALOR</small><strong id="attribute-total">05</strong><span>/ 15</span></div>
@@ -76,7 +76,7 @@
                   <svg class="wheel-lines" viewBox="0 0 320 280" aria-hidden="true"><polygon points="160,22 297,122 244,270 76,270 23,122" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/><polygon points="160,65 250,130 216,230 104,230 70,130" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/></svg>
                 </div>
                 <div class="attribute-controls" id="attribute-controls">
-                  <div class="points-counter"><span>PONTOS DE CRIAÇÃO DISPONÍVEIS</span><strong><b id="points-left">03</b><small> / 03</small></strong><div class="points-track"><i id="points-progress"></i></div></div>
+                  <div class="points-counter"><span>PONTOS ADICIONAIS DISPONÍVEIS</span><strong><b id="points-left">04</b><small> / 04</small></strong><div class="points-track"><i id="points-progress"></i></div></div>
                   <div class="attribute-row" data-attribute="for"><div><b>FORÇA</b><small>FOR / CAPACIDADE FÍSICA</small></div><div class="stepper-control"><button type="button" data-attr-change="for" data-delta="-1" aria-label="Diminuir força">−</button><strong>1</strong><button type="button" data-attr-change="for" data-delta="1" aria-label="Aumentar força">+</button></div></div>
                   <div class="attribute-row" data-attribute="agi"><div><b>AGILIDADE</b><small>AGI / COORDENAÇÃO E REFLEXOS</small></div><div class="stepper-control"><button type="button" data-attr-change="agi" data-delta="-1" aria-label="Diminuir agilidade">−</button><strong>1</strong><button type="button" data-attr-change="agi" data-delta="1" aria-label="Aumentar agilidade">+</button></div></div>
                   <div class="attribute-row" data-attribute="int"><div><b>INTELECTO</b><small>INT / RACIOCÍNIO E CONHECIMENTO</small></div><div class="stepper-control"><button type="button" data-attr-change="int" data-delta="-1" aria-label="Diminuir intelecto">−</button><strong>1</strong><button type="button" data-attr-change="int" data-delta="1" aria-label="Aumentar intelecto">+</button></div></div>
@@ -91,7 +91,7 @@
             <section class="step-panel" data-step-panel="2">
               <div class="step-title"><div><span class="step-kicker">ETAPA 02 / HISTÓRICO DE FORMAÇÃO</span><h2>Origem</h2></div><span class="step-index">02—07</span></div>
               <p class="step-intro">“Preciso saber quem você era antes de receber o nosso convite. Não confunda sua profissão anterior com o treinamento que receberá aqui.” — Cnel. Vance</p>
-              <div class="rule-callout"><b>REGISTRO CIVIL / ORDEM PARANORMAL</b><p>A origem representa sua trajetória antes do contato com o paranormal. Ao selecionar ou sortear uma origem, o C.R.I.S. preenche automaticamente as perícias treinadas e o nome do poder correspondente. As origens comunitárias do suplemento também estão disponíveis na lista. A Formação Eclipse será registrada separadamente.</p></div>
+              <div class="rule-callout"><b>REGISTRO CIVIL / ORDEM PARANORMAL</b><p>A origem representa sua trajetória antes do contato com o paranormal. Ao selecionar ou sortear uma origem, o A.R.C.A. preenche automaticamente as perícias treinadas e o nome do poder correspondente. As origens comunitárias do suplemento também estão disponíveis na lista. A Formação Eclipse será registrada separadamente.</p></div>
               <div class="field-grid origin-control-grid">
                 <div class="field-wrap"><label class="field-label" for="origin">ORIGEM</label><select id="origin" data-field="origin">
                   <option value="">SELECIONE SUA ORIGEM</option>
@@ -121,8 +121,8 @@
             <!-- ETAPA 3 / CLASSE E NEX -->
             <section class="step-panel" data-step-panel="3">
               <div class="step-title"><div><span class="step-kicker">ETAPA 03 / CLASSIFICAÇÃO DE CAMPO</span><h2>NEX e classe</h2></div><span class="step-index">03—07</span></div>
-              <p class="step-intro">Todo personagem começa como Mundano em NEX 0%. Ao chegar a NEX 5%, escolhe sua futura classe; ela só se torna efetiva após treinamento com um agente experiente.</p>
-              <div class="rule-callout"><b>EVOLUÇÃO DE ATRIBUTOS / NEX</b><p>O Mundano começa com 3 pontos de distribuição. Ao concluir o treinamento de classe em NEX 5%, recebe +1 atributo (máximo 3 nesse momento). Depois, nos marcos NEX 20%, 50%, 80% e 95%, registre um aumento de atributo em cada avanço. O limite final é 5.</p></div>
+              <p class="step-intro">“Por enquanto, você é Mundano. É uma classificação provisória, e bastante adequada: ainda não recebeu instrução formal da Unidade. Quando alcançar NEX 5%, poderá indicar a classe que pretende seguir. Não confunda a escolha com a conclusão do treinamento.” — Cnel. A. Vance</p>
+              <div class="rule-callout"><b>EVOLUÇÃO DE ATRIBUTOS / NEX</b><p>Por determinação do Comando, o agente recebe 4 pontos adicionais de distribuição na criação como Mundano. Ao concluir o treinamento de classe em NEX 5%, recebe +1 atributo (máximo 3 nesse momento). Depois, nos marcos NEX 20%, 50%, 80% e 95%, registre um aumento de atributo em cada avanço. O limite final é 5.</p></div>
               <div class="field-grid two-grid attribute-advancement-grid">
                 <div class="field-wrap"><label class="field-label" for="attribute-boost-20">NEX 20% / AUMENTO</label><select id="attribute-boost-20" data-field="attributeBoost20"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
                 <div class="field-wrap"><label class="field-label" for="attribute-boost-50">NEX 50% / AUMENTO</label><select id="attribute-boost-50" data-field="attributeBoost50"><option value="">NÃO ALCANÇADO / NÃO SELECIONADO</option><option value="for">Força</option><option value="agi">Agilidade</option><option value="int">Intelecto</option><option value="pre">Presença</option><option value="vig">Vigor</option></select></div>
@@ -161,26 +161,42 @@
 
             <!-- ETAPA 4 / PERÍCIAS E FORMAÇÃO ECLIPSE -->
             <section class="step-panel" data-step-panel="4">
-              <div class="step-title"><div><span class="step-kicker">ETAPA 04 / QUADRO DE COMPETÊNCIAS</span><h2>Perícias e Formação Eclipse</h2></div><span class="step-index">04—07</span></div>
-              <p class="step-intro">“O sistema parece ter importado uma tabela de competências que não consta em nosso manual. Preencha conforme sua formação. O treinamento que oferecemos está logo abaixo; não misture os dois registros.” — Cnel. Vance</p>
-              <div class="skill-counters"><div><span>TREINADAS</span><strong><b id="trained-count">00</b></strong></div><div><span>VETERANAS</span><strong><b id="veteran-count">00</b></strong></div><div><span>EXPERT</span><strong><b id="expert-count">00</b></strong></div></div>
-              <div class="skill-legend"><span>O C.R.I.S. calcula as perícias da origem e as 1 + Intelecto do Mundano. As escolhas da futura classe só entram após o treinamento em NEX 5%.</span></div>
+              <div class="step-title"><div><span class="step-kicker">ETAPA 04 / QUADRO DE COMPETÊNCIAS</span><h2>Quadro de competências</h2></div><span class="step-index">04—07</span></div>
+              <p class="step-intro">“Quero separar três camadas: o que a Ordem reconhece da sua trajetória e classe, o que a Unidade ensinou para operações de espionagem e o treinamento universal da Eclipse. Escolha cada parte no seu campo. O arquivo reunirá tudo na lista inferior; não há motivo para registrar uma competência duas vezes.” — Cnel. Vance</p>
+              <div class="skill-counters" aria-live="polite">
+                <div><span>TREINADAS</span><strong><b id="trained-count">00</b></strong></div>
+                <div><span>VETERANAS</span><strong><b id="veteran-count">00</b></strong></div>
+                <div><span>EXPERT</span><strong><b id="expert-count">00</b></strong></div>
+              </div>
+              <div class="skill-legend"><span>O quadro abaixo reúne automaticamente as competências de todas as camadas. A mesma perícia aparece uma única vez e mantém o maior grau recebido.</span></div>
               <div class="auto-skill-summary" aria-live="polite">
                 <div><span>ORIGEM</span><b id="origin-skill-qty">2</b><small>perícias</small></div>
-                <div><span>CLASSE</span><b id="class-skill-qty">0</b><small>perícias</small></div>
-                <div><span>TOTAL BASE</span><b id="expected-skill-qty">2</b><small>sem Formação Eclipse</small></div>
+                <div><span>ORDEM</span><b id="class-skill-qty">0</b><small>Mundano / classe</small></div>
+                <div><span>BASE</span><b id="expected-skill-qty">2</b><small>antes de Espionagem e Eclipse</small></div>
               </div>
-              <div class="rule-callout"><b>PERÍCIAS DO MUNDANO E DA TRANSIÇÃO</b><p>Em NEX 0%, o Mundano recebe 1 + Intelecto perícias à escolha, além das duas da origem. Ao concluir o treinamento em NEX 5%, a transição concede: Combatente — Fortitude ou Reflexos e Luta ou Pontaria; Especialista — seis perícias à escolha; Ocultista — Ocultismo, Vontade e mais duas perícias à escolha. As perícias do Mundano são mantidas.</p></div>
+
+              <div class="layer-heading"><span>CAMADA 01</span><b>FORMAÇÃO DE ORDEM PARANORMAL</b></div>
+              <div class="rule-callout"><b>ORIGEM, MUNDANO E CLASSE</b><p>As duas perícias da origem e as escolhas de Mundano entram automaticamente no quadro consolidado. Depois de concluir a transição de classe, as perícias de Combatente, Especialista ou Ocultista também serão somadas. Você não precisa registrá-las novamente na lista inferior.</p></div>
               <div id="mundano-extra-training" class="class-extra-training" aria-live="polite"><p>As perícias adicionais do Mundano serão geradas conforme Intelecto.</p></div>
               <div id="class-extra-training" class="class-extra-training" aria-live="polite"><p>As perícias da classe futura são liberadas após o treinamento.</p></div>
-              <p id="training-rank-guidance" class="micro-note"><span>!</span> Os graus Veterano e Expert são liberados conforme o NEX.</p>
-              <div class="skill-list-heading"><b>GRAU DE TREINAMENTO / 28 PERÍCIAS</b><span>Os campos refletem a origem, o Mundano e, após o treinamento, a classe escolhida.</span></div>
-              <div id="skill-list" class="skill-list" aria-label="Seleção de perícias"></div>
-              <div class="rule-callout"><b>FORMAÇÃO ECLIPSE / TREINAMENTO UNIVERSAL</b><p>Todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre Crime, Investigação, Percepção, Tecnologia, Diplomacia, Intuição e Profissão. Se o agente já possuir treinamento em uma perícia concedida, deverá substituí-la por outra elegível. Não duplique nem rebaixe treinamento anterior.</p></div>
+
+              <div class="layer-heading"><span>CAMADA 02</span><b>FORMAÇÃO DE ESPIONAGEM</b><span class="layer-total" id="spy-training-count">0/5</span></div>
+              <div class="rule-callout spy-training-callout"><b>PADRÃO OPERACIONAL DA UNIDADE</b><p>Todo agente recebe cinco treinamentos adicionais: <strong>1 perícia Expert (+15), 2 perícias Veteranas (+10) e 2 perícias Treinadas (+5)</strong>. Escolha cinco perícias diferentes entre si. Elas podem coincidir com competências da origem, do Mundano ou da classe; nesse caso, o quadro consolidado mantém apenas a maior graduação. Este pacote é uma regra da Unidade Eclipse e não consome os avanços normais de treinamento por NEX.</p></div>
+              <div class="spy-training-grid">
+                <div class="spy-rank-card spy-rank-expert"><span class="spy-rank-number">01</span><div><b>EXPERT</b><small>Uma perícia / +15</small></div><label class="sr-only" for="spy-skill-expert">Perícia Expert da Espionagem</label><select id="spy-skill-expert" data-field="spySkillExpert" class="spy-skill-select"><option value="">SELECIONE UMA PERÍCIA</option></select></div>
+                <div class="spy-rank-card spy-rank-veteran"><span class="spy-rank-number">02</span><div><b>VETERANA 01</b><small>Uma perícia / +10</small></div><label class="sr-only" for="spy-skill-veteran-one">Primeira perícia Veterana da Espionagem</label><select id="spy-skill-veteran-one" data-field="spySkillVeteranOne" class="spy-skill-select"><option value="">SELECIONE UMA PERÍCIA</option></select></div>
+                <div class="spy-rank-card spy-rank-veteran"><span class="spy-rank-number">03</span><div><b>VETERANA 02</b><small>Uma perícia / +10</small></div><label class="sr-only" for="spy-skill-veteran-two">Segunda perícia Veterana da Espionagem</label><select id="spy-skill-veteran-two" data-field="spySkillVeteranTwo" class="spy-skill-select"><option value="">SELECIONE UMA PERÍCIA</option></select></div>
+                <div class="spy-rank-card spy-rank-trained"><span class="spy-rank-number">04</span><div><b>TREINADA 01</b><small>Uma perícia / +5</small></div><label class="sr-only" for="spy-skill-trained-one">Primeira perícia Treinada da Espionagem</label><select id="spy-skill-trained-one" data-field="spySkillTrainedOne" class="spy-skill-select"><option value="">SELECIONE UMA PERÍCIA</option></select></div>
+                <div class="spy-rank-card spy-rank-trained"><span class="spy-rank-number">05</span><div><b>TREINADA 02</b><small>Uma perícia / +5</small></div><label class="sr-only" for="spy-skill-trained-two">Segunda perícia Treinada da Espionagem</label><select id="spy-skill-trained-two" data-field="spySkillTrainedTwo" class="spy-skill-select"><option value="">SELECIONE UMA PERÍCIA</option></select></div>
+              </div>
+              <p class="micro-note"><span>!</span> As cinco escolhas de Espionagem devem ser distintas entre si. Se uma delas já for concedida por outra camada, o grau mais alto prevalece; a perícia não é contada duas vezes.</p>
+
+              <div class="layer-heading"><span>CAMADA 03</span><b>FORMAÇÃO ECLIPSE</b><span class="layer-total" id="eclipse-skill-count">0/3</span></div>
+              <div class="rule-callout"><b>TREINAMENTO UNIVERSAL</b><p>Todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre Crime, Investigação, Percepção, Tecnologia, Diplomacia, Intuição e Profissão. Se já possuir treinamento em uma das perícias concedidas por outra camada, deverá substituí-la por uma alternativa elegível. Não duplique nem rebaixe treinamento anterior.</p></div>
               <div class="field-grid three-grid eclipse-training-grid">
-                <div class="field-wrap"><label class="field-label" for="eclipse-skill-one">FORMAÇÃO / SLOT 01</label><select id="eclipse-skill-one" data-field="eclipseSkillOne" class="eclipse-skill-select"></select></div>
-                <div class="field-wrap"><label class="field-label" for="eclipse-skill-two">FORMAÇÃO / SLOT 02</label><select id="eclipse-skill-two" data-field="eclipseSkillTwo" class="eclipse-skill-select"></select></div>
-                <div class="field-wrap"><label class="field-label" for="eclipse-skill-three">FORMAÇÃO / SLOT 03</label><select id="eclipse-skill-three" data-field="eclipseSkillThree" class="eclipse-skill-select"></select></div>
+                <div class="field-wrap"><label class="field-label" for="eclipse-skill-one">ECLIPSE / SLOT 01</label><select id="eclipse-skill-one" data-field="eclipseSkillOne" class="eclipse-skill-select"></select></div>
+                <div class="field-wrap"><label class="field-label" for="eclipse-skill-two">ECLIPSE / SLOT 02</label><select id="eclipse-skill-two" data-field="eclipseSkillTwo" class="eclipse-skill-select"></select></div>
+                <div class="field-wrap"><label class="field-label" for="eclipse-skill-three">ECLIPSE / SLOT 03</label><select id="eclipse-skill-three" data-field="eclipseSkillThree" class="eclipse-skill-select"></select></div>
               </div>
               <p id="eclipse-training-feedback" role="status"></p>
               <div class="field-grid two-grid">
@@ -188,13 +204,19 @@
                 <div class="field-wrap"><label class="field-label" for="eclipse-go">GRAU OPERACIONAL</label><input id="eclipse-go" data-field="eclipseGO" type="text" value="GO II — ESPECIALISTA" readonly aria-readonly="true"><small>Todos começam em GO II. A progressão é determinada pelo Comando, independentemente do NEX.</small></div>
               </div>
               <div id="eclipse-specialization-info" class="specialization-info" aria-live="polite"><p>Selecione sua especialização para consultar as habilidades autorizadas.</p></div>
-              <p class="micro-note"><span>!</span> A Formação Eclipse não substitui a classe, a origem, o NEX ou as perícias de Ordem Paranormal. É uma camada profissional independente.</p>
+
+              <div class="layer-heading consolidated-heading"><span>RESULTADO AUTOMÁTICO</span><b>QUADRO CONSOLIDADO / 28 PERÍCIAS</b><span class="layer-total"><b id="unique-skill-count">00</b> / 28 únicas</span></div>
+              <div class="rule-callout consolidated-note"><b>O ARQUIVO SOMA AS CAMADAS POR VOCÊ</b><p>As escolhas feitas acima aparecem automaticamente nesta lista. Quando duas ou mais camadas concedem a mesma perícia, ela ocupa apenas uma linha e fica com o maior grau: Expert prevalece sobre Veterano, que prevalece sobre Treinado. Use os campos desta matriz apenas para melhorar graus já recebidos, conforme a progressão normal ou autorização do Comando. Para adquirir uma perícia Treinada, escolha-a em uma das camadas superiores.</p></div>
+              <p id="training-rank-guidance" class="micro-note"><span>!</span> Os graus Veterano e Expert são liberados conforme os avanços de NEX. Os graus fixos do pacote de Espionagem são independentes.</p>
+              <div class="skill-list-heading"><b>MATRIZ ÚNICA DE COMPETÊNCIAS</b><span>As etiquetas mostram de onde veio cada treinamento.</span></div>
+              <div id="skill-list" class="skill-list" aria-label="Quadro consolidado de perícias"></div>
+              <p class="micro-note"><span>!</span> A Formação Eclipse não substitui a classe, a origem, o NEX ou as perícias de Ordem Paranormal. É uma camada profissional independente; quando coincidir com competências anteriores, aplique a regra de substituição descrita acima.</p>
             </section>
 
             <!-- ETAPA 5 -->
             <section class="step-panel" data-step-panel="5">
               <div class="step-title"><div><span class="step-kicker">ETAPA 05 / DOCUMENTAÇÃO DE COBERTURA</span><h2>Identidade falsa</h2></div><span class="step-index">05—07</span></div>
-              <p class="step-intro">O sistema apresentará um campo de texto livre. Não utilize este espaço para escrever biografias desnecessárias.</p>
+              <p class="step-intro">“Agora preciso tratar da identidade que vai acompanhá-lo fora desta unidade. Envie-me uma proposta de cobertura que você consiga sustentar sem hesitar. O arquivo A.R.C.A. apenas guardará os dados; a responsabilidade pela história será sua.” — Cnel. A. Vance</p>
               <div class="cover-warning"><span>CLASSIFICAÇÃO</span><b>DOCUMENTAÇÃO EXTERNA / REICH</b></div>
               <div class="field-grid three-grid">
                 <div class="field-wrap"><label class="field-label" for="cover-name">PERSONAGEM / NOME FALSO</label><input id="cover-name" data-field="coverName" type="text" maxlength="80" placeholder="NOME DA IDENTIDADE DE COBERTURA"></div>
@@ -208,17 +230,17 @@
             <!-- ETAPA 6 -->
             <section class="step-panel" data-step-panel="6">
               <div class="step-title"><div><span class="step-kicker">ETAPA 06 / IDENTIFICAÇÃO INTERNA</span><h2>Descrição do agente</h2></div><span class="step-index">06—07</span></div>
-              <p class="step-intro">Até este ponto, você definiu os parâmetros técnicos do seu perfil operacional. O sistema agora solicita informações descritivas que não impactam diretamente cálculos, mas são essenciais para a consistência do seu registro e para a credibilidade da sua atuação em campo.</p>
-              <p class="step-intro">Os dados inseridos a seguir serão utilizados para identificação interna, relatórios posteriores e validação cruzada entre setores da Aliança. Informações vagas, contraditórias ou incoerentes geram ruído administrativo e comprometem operações futuras.</p>
+              <p class="step-intro">“Muito bem. A parte técnica está encaminhada. Agora quero conhecer a pessoa que estará por trás do nome que apresentará em público. Não estou pedindo um romance nem uma descrição para impressionar seus superiores. Preciso entender como você se apresenta, como reage e o que o trouxe até aqui.” — Cnel. A. Vance</p>
+              <p class="step-intro">“Pense nesta etapa como uma conversa comigo antes da sua primeira operação. Responda com clareza. O A.R.C.A. só conservará o que escrevermos; não substitui sua palavra, nem decide quem você é.” — Cnel. A. Vance</p>
               <div class="field-grid two-grid">
                 <div class="field-wrap"><label class="field-label" for="agent-player">JOGADOR</label><input id="agent-player" data-field="player" type="text" maxlength="80" placeholder="NOME DO RESPONSÁVEL PELO AGENTE"></div>
                 <div class="field-wrap"><label class="field-label" for="agent-character">PERSONAGEM / IDENTIDADE DE COBERTURA</label><input id="agent-character" type="text" readonly aria-readonly="true" placeholder="PREENCHIDO NA ETAPA ANTERIOR"><small>Vinculado ao nome falso informado na documentação.</small></div>
               </div>
-              <div class="field-wrap"><label class="field-label" for="agent-appearance">APARÊNCIA</label><textarea id="agent-appearance" data-field="appearance" rows="3" maxlength="1200" placeholder="IDADE APARENTE, PORTE FÍSICO, POSTURA, TRAÇOS MARCANTES E VESTIMENTA HABITUAL..."></textarea><small>Descrição objetiva de como o agente é percebido por terceiros.</small></div>
-              <div class="field-wrap"><label class="field-label" for="agent-personality">PERSONALIDADE</label><textarea id="agent-personality" data-field="personality" rows="3" maxlength="1400" placeholder="PADRÕES COMPORTAMENTAIS OBSERVÁVEIS, REAÇÃO SOB PRESSÃO, COMUNICAÇÃO, AUTORIDADE E RISCO..."></textarea><small>Prefira características observáveis a adjetivos vagos.</small></div>
-              <div class="field-wrap"><label class="field-label" for="agent-history">HISTÓRICO</label><textarea id="agent-history" data-field="history" rows="4" maxlength="1800" placeholder="FORMAÇÃO, TRAJETÓRIA PROFISSIONAL, DESLOCAMENTOS E VÍNCULOS PLAUSÍVEIS..."></textarea><small>Este não é um espaço para confissões pessoais. Tudo o que constar aqui deve ser defensável sob questionamento externo.</small></div>
-              <div class="field-wrap"><label class="field-label" for="agent-objective">OBJETIVO</label><textarea id="agent-objective" data-field="objective" rows="3" maxlength="1200" placeholder="POR QUE SUA IDENTIDADE ESTÁ VINCULADA À ORDEM E POR QUE VOCÊ ACEITA PARTICIPAR DAS OPERAÇÕES?"></textarea></div>
-              <details class="system-bug-note"><summary>NOTA DE SISTEMA / ERROS DE INTERFACE (BUG)</summary><p>Durante o processo, é possível que você visualize abas ou botões rotulados como “Rituais”, “Poderes”, “NEX” ou “Elementos”.</p><p>O software C.R.I.S. utiliza um código-fonte adaptado que apresenta instabilidades visuais. Esses botões são resquícios de programação (“bugs”) sem função real.</p><p>O Protocolo Sentinela opera com ciência e fatos. Ignore qualquer menu que sugira capacidades paranormais ou místicas. Isso é apenas lixo de código.</p></details>
+              <div class="field-wrap"><label class="field-label" for="agent-appearance">APARÊNCIA</label><textarea id="agent-appearance" data-field="appearance" rows="3" maxlength="1200" placeholder="IDADE APARENTE, PORTE FÍSICO, POSTURA, TRAÇOS MARCANTES E VESTIMENTA HABITUAL..."></textarea><small>“Diga o que alguém notaria ao encontrá-lo: idade aparente, porte, postura, traços marcantes e roupa habitual.” — Vance</small></div>
+              <div class="field-wrap"><label class="field-label" for="agent-personality">PERSONALIDADE</label><textarea id="agent-personality" data-field="personality" rows="3" maxlength="1400" placeholder="PADRÕES COMPORTAMENTAIS OBSERVÁVEIS, REAÇÃO SOB PRESSÃO, COMUNICAÇÃO, AUTORIDADE E RISCO..."></textarea><small>“Não escreva apenas que é corajoso ou reservado. Conte como fala, como reage à pressão e como trata autoridade e risco.” — Vance</small></div>
+              <div class="field-wrap"><label class="field-label" for="agent-history">HISTÓRICO</label><textarea id="agent-history" data-field="history" rows="4" maxlength="1800" placeholder="FORMAÇÃO, TRAJETÓRIA PROFISSIONAL, DESLOCAMENTOS E VÍNCULOS PLAUSÍVEIS..."></textarea><small>“Conte sua formação, trajetória, deslocamentos e vínculos relevantes. Não preciso de confissões; preciso de uma história coerente, que você consiga sustentar se for questionado.” — Vance</small></div>
+              <div class="field-wrap"><label class="field-label" for="agent-objective">OBJETIVO</label><textarea id="agent-objective" data-field="objective" rows="3" maxlength="1200" placeholder="O QUE O TROUXE ATÉ A UNIDADE E O QUE PRETENDE ALCANÇAR?"></textarea><small>“Por fim, diga por que aceitou trabalhar conosco. Proteção, dever, dívida, convicção ou algo mais pessoal: quero ouvir a sua razão.” — Vance</small></div>
+              <details class="system-bug-note"><summary>NOTA DE SISTEMA / ERROS DE INTERFACE (BUG)</summary><p>Durante o processo, é possível que você visualize abas ou botões rotulados como “Rituais”, “Poderes”, “NEX” ou “Elementos”.</p><p>O arquivo A.R.C.A. é apenas um módulo administrativo e não deveria exibir esses campos. O departamento técnico ainda não explicou a origem da falha. Esses botões são resquícios de programação (“bugs”) sem função real.</p><p>O Protocolo Sentinela opera com ciência e fatos. Ignore qualquer menu que sugira capacidades paranormais ou místicas. Isso é apenas lixo de código.</p></details>
               <div class="final-check"><span class="check-square">✓</span><div><b>REVISÃO FINAL</b><p>Revise seus dados. Se estiverem corretos, finalize o registro. Aguarde a emissão da credencial.</p></div></div>
             </section>
 
@@ -296,7 +318,7 @@
             <div id="saved-records" class="saved-records"><p class="empty-records">Nenhuma ficha recuperada neste terminal.</p></div>
             <button type="button" id="new-agent" class="new-agent-button">＋ NOVO AGENTE</button>
           </section>
-          <section class="aside-warning"><span>!</span><p>O C.R.I.S. é uma ferramenta de registro. A conferência final e a aprovação do perfil permanecem sob responsabilidade do Comando.</p></section>
+          <section class="aside-warning"><span>!</span><p>O A.R.C.A. é uma ferramenta de registro. A conferência final e a aprovação do perfil permanecem sob responsabilidade do Comando.</p></section>
         </aside>
       </div>
 
@@ -314,15 +336,15 @@
         <div class="memo-meta"><p><b>DE:</b> CORONEL A. VANCE (COMANDO)</p><p><b>PARA:</b> AGENTE OPERACIONAL (NÍVEL DE ACESSO 1)</p><p><b>ASSUNTO:</b> PROCEDIMENTO DE DIGITALIZAÇÃO DE PERFIL</p><p><b>DATA:</b> 28 DE AGOSTO DE 1939</p></div>
         <div class="memo-body">
           <p>Agente,</p>
-          <p>Sua admissão na Unidade Eclipse foi autorizada. Para fins de logística e seguro, precisamos que suas especificações sejam inseridas no banco de dados da Aliança (Sistema C.R.I.S.).</p>
+          <p>Sua admissão na Unidade Eclipse foi autorizada. Para fins de logística e seguro, precisamos que suas especificações sejam inseridas no banco de dados da Aliança (Arquivo A.R.C.A.).</p>
           <p>Abaixo, apresento o protocolo passo a passo. Para evitar erros de preenchimento que gerem atrasos administrativos, estou anexando capturas do meu próprio arquivo como gabarito visual. Observe onde os dados foram alocados no meu registro e replique o procedimento com as suas informações.</p>
           <p>Execute na ordem indicada.</p>
 
           <h3>1. CALIBRAGEM FISIOLÓGICA (ATRIBUTOS)</h3>
-          <p>O primeiro passo é o registro das suas capacidades físicas e mentais atuais. O sistema exibe um diagrama pentagonal padrão.</p>
+          <p>Comecemos pelas capacidades físicas e mentais. Não estou pedindo que escolha os números mais impressionantes; quero uma distribuição que faça sentido para o agente que você pretende interpretar.</p>
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA TELA DE ATRIBUTOS)</p>
           <b>PROCEDIMENTO TÉCNICO:</b>
-          <p>O sistema inicia todos os atributos com valor 1. Como Mundano, o agente recebe 3 pontos para distribuir. Uma única vez, pode reduzir um atributo para 0 para recuperar 1 ponto de distribuição. O limite inicial é 3 em cada atributo.</p>
+          <p>O sistema inicia todos os atributos com valor 1. Como Mundano, por decisão do Comando desta campanha, o agente recebe 4 pontos adicionais para distribuir. Uma única vez, pode reduzir um atributo para 0 para recuperar 1 ponto de distribuição. O limite inicial é 3 em cada atributo.</p>
           <p><b>TRAVA DE SEGURANÇA:</b> O limite inicial registrado é 3. Um atributo pode ser reduzido a 0 para liberar um ponto adicional. Não tente inserir valores superiores; o sistema bloqueará a entrada.</p>
           <p>Distribua os pontos conforme sua aptidão real. A distribuição inicial fica registrada; aumentos futuros devem ser lançados nos avanços de treinamento e NEX.</p>
 
@@ -334,7 +356,7 @@
           <p><b>NOTA DO COMANDO:</b> Não existe uma segunda origem chamada “Espião”. A Unidade Eclipse fornecerá uma formação profissional separada. O campo de origem deve permanecer fiel ao histórico civil do agente.</p>
 
           <h3>3. CLASSIFICAÇÃO OPERACIONAL (CLASSE E EXPOSIÇÃO)</h3>
-          <p>O terminal apresenta três classificações: Combatente, Especialista e Ocultista. Não reconheço a última nomenclatura e não autorizo discussões a respeito durante o expediente.</p>
+          <p>O formulário apresenta opções que ainda não dizem respeito a você. Em NEX 0%, sua classificação é Mundano. Quando atingir NEX 5%, poderá escolher entre Combatente, Especialista e Ocultista como classe futura. Não precisa decidir antes da hora.</p>
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA SELEÇÃO DE CLASSE E NEX)</p>
           <b>PROCEDIMENTO TÉCNICO:</b>
           <p>Em NEX 0%, o personagem utiliza a classe Mundano: PV 8 + Vigor, PE 1 + Presença, SAN 8, perícias treinadas iguais a 1 + Intelecto e proficiência com armas simples. Sua habilidade é Empenho: gaste 1 PE para receber +2 em um teste de perícia. Ao chegar a NEX 5%, escolha a futura classe, mas continue usando Mundano até concluir treinamento com um agente de NEX 20% ou superior.</p>
@@ -345,11 +367,12 @@
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA LISTA DE PERÍCIAS E DA FORMAÇÃO ECLIPSE)</p>
           <b>PROCEDIMENTO TÉCNICO:</b>
           <p>Em NEX 0%, registre as duas perícias da origem e mais 1 + Intelecto perícias escolhidas para Mundano. A classe futura só concede suas perícias após o treinamento estar concluído: Combatente recebe uma perícia do par Fortitude/Reflexos e uma do par Luta/Pontaria; Especialista recebe seis perícias; Ocultista recebe Ocultismo, Vontade e mais duas perícias. Os graus Veterano e Expert dependem dos avanços de treinamento liberados pelo NEX.</p>
-          <p><b>FORMAÇÃO ECLIPSE:</b> Todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre as alternativas apresentadas pelo terminal. Caso já possua treinamento em uma delas, selecione outra. Estes três treinamentos são profissionais e não substituem origem, classe ou trilha.</p>
+          <p><b>FORMAÇÃO DE ESPIONAGEM:</b> além das competências de Ordem, o Comando concedeu cinco perícias adicionais: uma Expert (+15), duas Veteranas (+10) e duas Treinadas (+5). As cinco escolhas devem ser distintas entre si. Se uma perícia já vier da origem, de Mundano ou da classe, a graduação mais alta prevalece e ela é contabilizada uma única vez. Esses graus são uma regra da Unidade e não consomem os avanços de treinamento por NEX.</p>
+          <p><b>FORMAÇÃO ECLIPSE:</b> todos os agentes recebem Enganação e Furtividade, além de uma terceira perícia escolhida entre as alternativas apresentadas pelo terminal. Caso já possua treinamento em uma delas por outra camada, selecione outra. O quadro consolidado exibirá cada perícia uma única vez e adotará o maior grau registrado.</p>
           <p>A Unidade Eclipse também exige uma especialização profissional: Fantasma, Diplomata ou Engenheiro de Campo. Todos os recrutas iniciam no Grau Operacional II. Esse grau não possui relação com o NEX.</p>
 
           <h3>5. DOCUMENTAÇÃO DE COBERTURA (HISTÓRIA)</h3>
-          <p>O sistema apresentará um campo de texto livre. Não utilize este espaço para escrever biografias desnecessárias.</p>
+          <p>Aqui quero que me escreva sobre a identidade que pretende sustentar fora da Unidade. Não transforme a carta em uma biografia extensa; informe o que precisamos para preparar uma cobertura consistente.</p>
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DA ÁREA DE HISTÓRIA/ANOTAÇÕES)</p>
           <b>PROCEDIMENTO TÉCNICO:</b>
           <p>Neste campo, você deve redigir uma CARTA FORMAL AOS SUPERIORES detalhando a identidade falsa que você pretende usar na Alemanha.</p>
@@ -360,7 +383,7 @@
           <p>Durante o processo, é possível que você visualize abas ou botões rotulados como “Rituais”, “Poderes”, “NEX” ou “Elementos”.</p>
           <p class="image-placeholder">(INSIRA AQUI O SEU PRINT DAS ABAS DE PODERES/RITUAIS RISCADAS)</p>
           <b>AVISO DO DEPARTAMENTO TÉCNICO:</b>
-          <p>O software C.R.I.S. utiliza um código-fonte adaptado que apresenta instabilidades visuais. Esses botões são resquícios de programação (“bugs”) sem função real.</p>
+          <p>O arquivo A.R.C.A. é apenas um módulo administrativo e não deveria exibir esses campos. O departamento técnico ainda não explicou a origem da falha. Esses botões são resquícios de programação (“bugs”) sem função real.</p>
           <p>O Protocolo Sentinela opera com ciência e fatos. Ignore qualquer menu que sugira capacidades paranormais ou místicas. Isso é apenas lixo de código.</p>
           <p><b>FIM DO PROTOCOLO.</b></p>
           <p>Revise seus dados. Se estiverem corretos, finalize o registro. Aguarde a emissão da credencial.</p>
@@ -369,14 +392,15 @@
       </article>
 
       <article class="descriptive-directive panel-frame">
-        <span class="eyebrow">ANEXO / CAMPOS DESCRITIVOS</span>
-        <p>Até este ponto, você definiu os parâmetros técnicos do seu perfil operacional. O sistema agora solicita informações descritivas que não impactam diretamente cálculos, mas são essenciais para a consistência do seu registro e para a credibilidade da sua atuação em campo.</p>
-        <p>Os dados inseridos a seguir serão utilizados para identificação interna, relatórios posteriores e validação cruzada entre setores da Aliança. Informações vagas, contraditórias ou incoerentes geram ruído administrativo e comprometem operações futuras.</p>
-        <p>No campo <b>Personagem</b>, registre o <b>nome funcional da sua identidade de cobertura</b>. Este será o nome associado a você fora das dependências da Unidade Eclipse. Evite nomes excessivamente chamativos ou incompatíveis com sua nacionalidade declarada.</p>
-        <p>No campo <b>Aparência</b>, descreva de forma objetiva como você é percebido por terceiros. Foque em idade aparente, porte físico, postura, traços marcantes e vestimenta habitual. Não se trata de estética, mas de reconhecimento. Esta descrição será usada como referência em relatórios de contato e identificação visual.</p>
-        <p>No campo <b>Personalidade</b>, registre padrões comportamentais observáveis. Como você reage sob pressão, como se comunica, como lida com autoridade e risco. Evite adjetivos vagos. Prefira características que possam ser percebidas por outros agentes e civis durante interações prolongadas.</p>
-        <p>No campo <b>Histórico</b>, insira apenas informações relevantes para sustentar sua identidade. Formação, trajetória profissional, deslocamentos e vínculos plausíveis. Este não é um espaço para confissões pessoais. Tudo o que constar aqui deve ser defensável sob questionamento externo.</p>
-        <p>No campo <b>Objetivo</b>, declare de forma clara por que sua identidade está vinculada à Ordem e por que você aceita participar das operações.</p>
+        <span class="eyebrow">ANEXO / CONVERSA COM O COMANDO</span>
+        <p>“Muito bem. Até aqui, você me informou os números, a formação e a identidade que pretende utilizar. Agora quero conhecer o agente por trás desse registro. Não precisa escrever para impressionar a Diretoria. Escreva como se estivesse respondendo às minhas perguntas, aqui, diante da minha mesa.” — Cnel. A. Vance</p>
+        <p>“O A.R.C.A. é somente o arquivo onde essas informações ficarão guardadas. Ele não cria sua personalidade, não decide seu passado e não substitui esta conversa. Se houver algo que ainda não definiu, seja honesto; podemos desenvolver isso durante a preparação.”</p>
+        <p>No campo <b>Personagem</b>, ficará registrado o nome funcional da identidade de cobertura. Use o nome informado na etapa anterior e confira a grafia. É esse nome que aparecerá nos documentos externos e nos relatórios de contato.</p>
+        <p>No campo <b>Aparência</b>, descreva o que uma pessoa notaria ao encontrá-lo: idade aparente, porte físico, postura, traços marcantes, cabelo, marcas e vestimenta habitual. Pense na impressão que deixaria ao entrar em uma sala, não em uma lista fria de medidas.</p>
+        <p>No campo <b>Personalidade</b>, conte como costuma agir. Como fala com desconhecidos? Como reage quando é contrariado, pressionado ou colocado diante de uma autoridade? Prefira exemplos e comportamentos a uma sequência de adjetivos como “corajoso”, “inteligente” ou “frio”.</p>
+        <p>No campo <b>Histórico</b>, explique de onde veio e o que o trouxe até aqui. Formação, trabalho, família, deslocamentos e acontecimentos importantes ajudam a dar consistência ao personagem. Não é necessário preencher cada ano da vida; escolha os fatos que realmente o definem.</p>
+        <p>No campo <b>Objetivo</b>, diga por que aceitou o convite e o que espera encontrar na Unidade Eclipse. Pode ser dever, proteção, curiosidade, vingança, necessidade ou uma razão que ainda não sabe nomear. Quero entender o que o fará continuar quando uma operação deixar de ser simples.</p>
+        <p>“Não procure a resposta que imagina que eu gostaria de ouvir. Prefiro conhecer suas motivações reais a descobrir, em campo, que o agente que autorizei não existe fora do papel. Termine quando achar que respondeu ao que perguntei. Depois conversaremos sobre o que faltar.” — Cnel. A. Vance</p>
       </article>
 
       <section class="visual-reference-grid">
@@ -386,7 +410,7 @@
       <div class="manual-footer"><span>PROTOCOLO SENTINELA / D.L.R.</span><span>DOCUMENTO INTERNO · 28.08.1939</span><a href="#" data-return-builder>INICIAR DIGITALIZAÇÃO ↗</a></div>
     </section>
 
-    <footer class="cris-footer"><span>PROTOCOLO SENTINELA <i>／</i> SISTEMA C.R.I.S.</span><span>REDE DA ALIANÇA <i>／</i> DIRETORIA DE LOGÍSTICA E REGISTRO</span><span>1939 · UNIDADE ECLIPSE</span></footer>
+    <footer class="cris-footer"><span>PROTOCOLO SENTINELA <i>／</i> ARQUIVO A.R.C.A.</span><span>REDE DA ALIANÇA <i>／</i> DIRETORIA DE LOGÍSTICA E REGISTRO</span><span>1939 · UNIDADE ECLIPSE</span></footer>
   </main>
 
   <section id="print-dossier" aria-hidden="true"></section>

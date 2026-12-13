@@ -1,4 +1,4 @@
-PROTOCOLO SENTINELA — PORTAL / C.R.I.S. / FIREBASE
+PROTOCOLO SENTINELA — PORTAL / A.R.C.A. / FIREBASE
 
 ENTRADA DO PORTAL
 1. A primeira página mantém a entrada escondida no S de SENTINELA.
@@ -6,30 +6,30 @@ ENTRADA DO PORTAL
 3. Credenciais legadas do portal: AgenteX / sen1939.
 4. Esse acesso é apenas a barreira narrativa de entrada do site. Não é Firebase Authentication e não cria contas individuais.
 
-C.R.I.S. — FICHAS POR ID
+A.R.C.A. — FICHAS POR ID
 1. No Painel Global, use o botão REGISTRO DE AGENTES sobre o mapa.
 2. Crie uma ficha ou escolha Recuperar ficha.
-3. Ao salvar o primeiro rascunho, o C.R.I.S. emite um ID aleatório para aquela ficha.
+3. Ao salvar o primeiro rascunho, o A.R.C.A. emite um ID aleatório para aquela ficha.
 4. Guarde o ID: ele permite recuperar e editar o registro em outro dispositivo.
 5. Não compartilhe o ID em canais públicos. Quem o possuir poderá consultar e alterar a ficha.
 
 CONFIGURAÇÃO DO FIREBASE
 1. Siga README_FIREBASE.md para criar o projeto Firebase, configurar firebase-config.js e publicar firestore.rules.
 2. Execute o site por HTTPS, Firebase Hosting ou servidor local (por exemplo, VS Code Live Server). Não abra por file://, pois o Firebase SDK utiliza módulos JavaScript.
-3. Até que firebase-config.js seja preenchido, o C.R.I.S. funciona em modo local neste navegador.
+3. Até que firebase-config.js seja preenchido, o A.R.C.A. funciona em modo local neste navegador.
 
 ESTRUTURA DO PORTAL
 - Primeira página: entrada narrativa oculta no S.
 - Painel Global: mapa interativo e acesso aos dossiês nacionais.
-- C.R.I.S.: manual do Coronel Vance, criação de ficha e recuperação por ID.
+- A.R.C.A.: manual do Coronel Vance, criação de ficha e recuperação por ID.
 - Firebase / Cloud Firestore: armazenamento central das fichas por identificador individual; sem Firebase Authentication.
 
 NOTA DE SEGURANÇA
-O login escondido do portal é uma barreira narrativa e suas credenciais ficam no JavaScript do site; não deve ser tratado como autenticação segura. O ID do C.R.I.S. funciona como credencial privada da ficha. As regras do Firestore bloqueiam a listagem da coleção, mas qualquer pessoa que conheça um ID válido poderá consultar e alterar a ficha correspondente.
+O login escondido do portal é uma barreira narrativa e suas credenciais ficam no JavaScript do site; não deve ser tratado como autenticação segura. O ID do A.R.C.A. funciona como credencial privada da ficha. As regras do Firestore bloqueiam a listagem da coleção, mas qualquer pessoa que conheça um ID válido poderá consultar e alterar a ficha correspondente.
 
 NOTA CARTOGRÁFICA
 A carta SVG original foi mantida e sua atribuição ao HistoricalMapChart/MapChart foi preservada no próprio mapa.
 
-ATUALIZAÇÃO DO C.R.I.S. — ORDEM PARANORMAL + FORMAÇÃO ECLIPSE
-O personagem começa em NEX 0% como Mundano, usando PV 8 + Vigor, PE 1 + Presença, SAN 8, proficiência com armas simples, Empenho e 1 + Intelecto perícias à escolha além das duas da origem. Em NEX 5%, escolhe uma futura classe, mas continua Mundano até concluir treinamento com um agente de NEX 20% ou superior; ao concluir, recebe +1 atributo (máximo 3 nesse momento) e os benefícios iniciais da classe.
-Consulte README_C.R.I.S._ORDEM_ECLIPSE.md para as novas etapas, regras implementadas, limites da versão e configuração do Firebase.
+ATUALIZAÇÃO DO A.R.C.A. — ORDEM PARANORMAL + FORMAÇÃO ECLIPSE
+O personagem começa em NEX 0% como Mundano, usando PV 8 + Vigor, PE 1 + Presença, SAN 8, proficiência com armas simples, Empenho e 1 + Intelecto perícias à escolha além das duas da origem. Na criação, todos os atributos começam em 1 e o Comando desta campanha concede 4 pontos adicionais para distribuição (regra da mesa). Em NEX 5%, escolhe uma futura classe, mas continua Mundano até concluir treinamento com um agente de NEX 20% ou superior; ao concluir, recebe +1 atributo (máximo 3 nesse momento) e os benefícios iniciais da classe.
+Consulte README_ARCA_ORDEM_ECLIPSE.md para as novas etapas, regras implementadas, limites da versão e configuração do Firebase.

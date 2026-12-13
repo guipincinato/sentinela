@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 600" role="img" aria-label="Bandeira da União Soviética — modelo com foice, martelo e estrela" preserveAspectRatio="xMidYMid meet">
+<title>Bandeira da União Soviética — modelo com foice, martelo e estrela</title>
+<defs>
+  <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".13"/>
+    <stop offset=".12" stop-color="#fff" stop-opacity=".075"/>
+    <stop offset=".27" stop-color="#000" stop-opacity=".045"/>
+    <stop offset=".46" stop-color="#fff" stop-opacity=".035"/>
+    <stop offset=".64" stop-color="#000" stop-opacity=".055"/>
+    <stop offset=".82" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="verticalShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+    <stop offset=".18" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="flagClip"><rect x="0" y="0" width="900" height="600"/></clipPath>
+</defs>
+<g clip-path="url(#flagClip)">
+
+<rect width="900" height="600" fill="#CC0000"/>
+<g transform="translate(232 267)" fill="#F5D66D" stroke="#E8C45E" stroke-linejoin="round">
+  <!-- sickle: crescent with a shaped inner cut -->
+  <path d="M-55 78 C-116 29 -111 -65 -51 -106 C-90 -44 -68 15 -15 35 C22 49 54 31 68 5 C77 66 17 119 -55 78 Z" stroke="#9B742F" stroke-width="5"/>
+  <!-- sickle tip -->
+  <path d="M-51 -106 L-83 -122 L-72 -85 Z" fill="#F5D66D" stroke="#9B742F" stroke-width="4"/>
+  <!-- hammer handle -->
+  <path d="M-3 -13 L18 5 L101 103 L83 119 L0 20 L-20 1 Z" stroke="#9B742F" stroke-width="5"/>
+  <!-- hammer head -->
+  <path d="M-62 -45 L-24 -78 L39 -6 L6 25 Z" stroke="#9B742F" stroke-width="5"/>
+  <path d="M-73 -55 L-45 -83 L-20 -58 L-48 -30 Z" stroke="#9B742F" stroke-width="4"/>
+  <!-- five-pointed star -->
+  <polygon points="0,-258 17,-211 67,-211 27,-181 42,-132 0,-161 -42,-132 -27,-181 -67,-211 -17,-211" stroke="#9B742F" stroke-width="5"/>
+</g>
+
+<rect width="900" height="600" fill="url(#cloth)" opacity=".62"/>
+<path d="M118 -20 C170 145 92 390 152 625" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="54"/>
+<path d="M122 -20 C174 145 96 390 156 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="18"/>
+<path d="M455 -20 C410 160 505 420 455 625" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="30"/>
+<path d="M745 -20 C690 170 795 400 735 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="44"/>
+<rect width="900" height="600" fill="url(#verticalShade)"/>
+</g>
+<rect x="3" y="3" width="894" height="594" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="6"/>
+<rect x="8" y="8" width="884" height="584" fill="none" stroke="#111820" stroke-opacity=".36" stroke-width="3"/>
+</svg>

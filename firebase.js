@@ -21,7 +21,7 @@ if (firebaseConfigured) {
 
 function requireFirestore() {
   if (!firebaseConfigured || !db) {
-    throw new Error("O C.R.I.S. ainda não está conectado. Complete o arquivo firebase-config.js com as configurações do seu projeto.");
+    throw new Error("O A.R.C.A. ainda não está conectado. Complete o arquivo firebase-config.js com as configurações do seu projeto.");
   }
 }
 

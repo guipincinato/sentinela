@@ -1,5 +1,5 @@
 // A entrada do portal fica oculta na primeira página e é revelada pelo S de SENTINELA.
-// Este é apenas o mecanismo narrativo de acesso do site; fichas C.R.I.S. usam seus próprios IDs.
+// Este é apenas o mecanismo narrativo de acesso do site; fichas A.R.C.A. usam seus próprios IDs.
 (() => {
   const trigger = document.getElementById('sentinela');
   const box = document.getElementById('login-box');

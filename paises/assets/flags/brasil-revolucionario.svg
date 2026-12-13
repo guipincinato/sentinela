@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 600" role="img" aria-label="Bandeira revolucionária do Brasil — desenho alternativo de 1922" preserveAspectRatio="xMidYMid meet">
+<title>Bandeira revolucionária do Brasil — desenho alternativo de 1922</title>
+<defs>
+  <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".13"/>
+    <stop offset=".12" stop-color="#fff" stop-opacity=".075"/>
+    <stop offset=".27" stop-color="#000" stop-opacity=".045"/>
+    <stop offset=".46" stop-color="#fff" stop-opacity=".035"/>
+    <stop offset=".64" stop-color="#000" stop-opacity=".055"/>
+    <stop offset=".82" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="verticalShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+    <stop offset=".18" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="flagClip"><rect x="0" y="0" width="900" height="600"/></clipPath>
+</defs>
+<g clip-path="url(#flagClip)">
+
+<rect width="900" height="600" fill="#A51F35"/>
+<path d="M450 62 L795 300 L450 538 L105 300 Z" fill="#176747" stroke="#E5C35C" stroke-width="17"/>
+<path d="M450 112 L730 300 L450 488 L170 300 Z" fill="#E7C64F" stroke="#F4E2A0" stroke-width="5"/>
+<circle cx="450" cy="300" r="137" fill="#176747" stroke="#F1D36F" stroke-width="12"/>
+<polygon points="450.0,192.0 461.9,209.8 478.0,195.7 484.8,215.9 504.0,206.5 505.4,227.8 526.4,223.6 522.2,244.6 543.5,246.0 534.1,265.2 554.3,272.0 540.2,288.1 558.0,300.0 540.2,311.9 554.3,328.0 534.1,334.8 543.5,354.0 522.2,355.4 526.4,376.4 505.4,372.2 504.0,393.5 484.8,384.1 478.0,404.3 461.9,390.2 450.0,408.0 438.1,390.2 422.0,404.3 415.2,384.1 396.0,393.5 394.6,372.2 373.6,376.4 377.8,355.4 356.5,354.0 365.9,334.8 345.7,328.0 359.8,311.9 342.0,300.0 359.8,288.1 345.7,272.0 365.9,265.2 356.5,246.0 377.8,244.6 373.6,223.6 394.6,227.8 396.0,206.5 415.2,215.9 422.0,195.7 438.1,209.8" fill="#E8C456" stroke="#8D672C" stroke-width="5"/>
+<circle cx="450" cy="300" r="76" fill="#A51F35" stroke="#F4E2A0" stroke-width="6"/>
+<polygon points="450.00,233.00 467.05,276.54 513.72,279.30 477.58,308.96 489.38,354.20 450.00,329.00 410.62,354.20 422.42,308.96 386.28,279.30 432.95,276.54" fill="#F1D36F" stroke="#FFF0B1" stroke-width="4"/>
+<circle cx="450" cy="300" r="10" fill="#A51F35"/>
+
+<rect width="900" height="600" fill="url(#cloth)" opacity=".62"/>
+<path d="M118 -20 C170 145 92 390 152 625" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="54"/>
+<path d="M122 -20 C174 145 96 390 156 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="18"/>
+<path d="M455 -20 C410 160 505 420 455 625" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="30"/>
+<path d="M745 -20 C690 170 795 400 735 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="44"/>
+<rect width="900" height="600" fill="url(#verticalShade)"/>
+</g>
+<rect x="3" y="3" width="894" height="594" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="6"/>
+<rect x="8" y="8" width="884" height="584" fill="none" stroke="#111820" stroke-opacity=".36" stroke-width="3"/>
+</svg>

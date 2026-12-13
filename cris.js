@@ -110,10 +110,11 @@ import {
   let toastTimeout = null;
   let isReadOnlyRecord = false;
   let recordsCache = null;
-  let autoSkillNames = new Set();
+  let autoSkillNames = new Set(); // Mantido para compatibilidade com registros anteriores.
+  let manualSkillLevels = {};
   let pendingMundanoExtraSkills = [];
   let pendingClassExtraSkills = [];
-  let creationPointsBudget = 3;
+  let creationPointsBudget = 4;
   let legacyClassTraining = false;
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -131,7 +132,7 @@ import {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       return Array.isArray(parsed) ? parsed : [];
     } catch (error) {
-      console.warn('Não foi possível ler os registros C.R.I.S. locais.', error);
+      console.warn('Não foi possível ler os registros A.R.C.A. locais.', error);
       return [];
     }
   }
@@ -156,7 +157,7 @@ import {
   function setRecordReadOnly(readOnly) {
     isReadOnlyRecord = readOnly;
     $$('[data-field]', form).forEach(field => { field.disabled = readOnly; });
-    $$('.skill-row select, .eclipse-skill-select, .class-extra-skill-select').forEach(select => { select.disabled = readOnly; });
+    $$('.skill-row select, .eclipse-skill-select, .class-extra-skill-select, .spy-skill-select').forEach(select => { select.disabled = readOnly; });
     $$('[data-attr-change]').forEach(button => { button.disabled = readOnly; });
     $('#generate-letter').disabled = readOnly;
     $('#save-draft').classList.toggle('hidden', readOnly);
@@ -195,12 +196,100 @@ import {
     return data;
   }
 
+  const SKILL_LEVEL_VALUE = { '': 0, trained: 1, veteran: 2, expert: 3 };
+  const SKILL_LEVEL_NAME = { trained: 'Treinado', veteran: 'Veterano', expert: 'Expert' };
+
+  function strongerSkillLevel(current, incoming) {
+    return (SKILL_LEVEL_VALUE[incoming] || 0) > (SKILL_LEVEL_VALUE[current] || 0) ? incoming : current;
+  }
+
+  function spySkillSelections() {
+    return [
+      { field: 'spySkillExpert', level: 'expert', label: 'Expert' },
+      { field: 'spySkillVeteranOne', level: 'veteran', label: 'Veterano 01' },
+      { field: 'spySkillVeteranTwo', level: 'veteran', label: 'Veterano 02' },
+      { field: 'spySkillTrainedOne', level: 'trained', label: 'Treinado 01' },
+      { field: 'spySkillTrainedTwo', level: 'trained', label: 'Treinado 02' }
+    ].map(item => ({ ...item, skill: $('#' + item.field.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()))?.value || '' }));
+  }
+
+  function sourceSkillLevels({ includeEclipse = true } = {}) {
+    const levels = {};
+    const add = (name, level = 'trained') => {
+      if (!name) return;
+      levels[name] = strongerSkillLevel(levels[name] || '', level);
+    };
+
+    currentOriginSkills().forEach(name => add(name));
+    $$('.mundano-extra-skill-select').forEach(select => add(select.value));
+    classMandatorySkillNames().forEach(name => add(name));
+    $$('.class-extra-skill-select').forEach(select => add(select.value));
+
+    spySkillSelections().forEach(item => add(item.skill, item.level));
+    if (includeEclipse) {
+      $$('.eclipse-skill-select').forEach(select => add(select.value));
+    }
+    return levels;
+  }
+
+  function effectiveSkillLevels({ includeEclipse = true } = {}) {
+    const levels = sourceSkillLevels({ includeEclipse });
+    Object.entries(manualSkillLevels).forEach(([name, level]) => {
+      if (level) levels[name] = strongerSkillLevel(levels[name] || '', level);
+    });
+    return levels;
+  }
+
   function getSkills() {
     const selected = {};
     $$('.skill-row select').forEach(select => {
       if (select.value) selected[select.dataset.skill] = select.value;
     });
     return selected;
+  }
+
+  function skillSourceLabels(skillName) {
+    const labels = [];
+    if (currentOriginSkills().includes(skillName)) labels.push('ORIGEM');
+    if ($$('.mundano-extra-skill-select').some(select => select.value === skillName)) labels.push('MUNDANO');
+    if (classMandatorySkillNames().includes(skillName) || $$('.class-extra-skill-select').some(select => select.value === skillName)) labels.push('ORDEM');
+    const spy = spySkillSelections().find(item => item.skill === skillName);
+    if (spy) labels.push(`ESPIONAGEM / ${spy.label.toUpperCase()}`);
+    if ($$('.eclipse-skill-select').some(select => select.value === skillName)) labels.push('ECLIPSE');
+    if (manualSkillLevels[skillName]) labels.push('AJUSTE MANUAL');
+    return [...new Set(labels)];
+  }
+
+  function syncSkillMatrix() {
+    const effective = effectiveSkillLevels();
+    $$('.skill-row select').forEach(select => {
+      const name = select.dataset.skill;
+      select.value = effective[name] || '';
+      const detail = $('.skill-source-detail', select.closest('.skill-row'));
+      if (detail) {
+        const labels = skillSourceLabels(name);
+        detail.textContent = `ATRIBUTO / ${SKILLS.find(([skill]) => skill === name)?.[1] || '—'}${labels.length ? ' · ' + labels.join(' + ') : ' · SEM TREINAMENTO'}`;
+      }
+    });
+  }
+
+  function skillAdvancementUsage() {
+    const source = sourceSkillLevels();
+    let veteranImprovements = 0;
+    let expertImprovements = 0;
+    let unsupportedAdvanced = 0;
+    let unsupportedTraining = 0;
+    Object.entries(manualSkillLevels).forEach(([name, manual]) => {
+      const baseRank = SKILL_LEVEL_VALUE[source[name] || ''] || 0;
+      const manualRank = SKILL_LEVEL_VALUE[manual || ''] || 0;
+      const finalRank = Math.max(baseRank, manualRank);
+      if (finalRank <= baseRank) return;
+      if (baseRank === 0 && finalRank === 1) unsupportedTraining += 1;
+      if (baseRank === 0 && finalRank >= 2) unsupportedAdvanced += 1;
+      if (baseRank >= 1 && baseRank < 2 && finalRank >= 2) veteranImprovements += 1;
+      if (baseRank >= 1 && baseRank < 3 && finalRank >= 3) expertImprovements += 1;
+    });
+    return { veteranImprovements, expertImprovements, unsupportedAdvanced, unsupportedTraining };
   }
 
   function getFormData() {
@@ -210,6 +299,12 @@ import {
       attributes: { ...attributes },
       attributesFinal: finalAttributes(),
       skills: getSkills(),
+      manualSkills: { ...manualSkillLevels },
+      spyTraining: {
+        expert: fields.spySkillExpert || '',
+        veteran: [fields.spySkillVeteranOne, fields.spySkillVeteranTwo].filter(Boolean),
+        trained: [fields.spySkillTrainedOne, fields.spySkillTrainedTwo].filter(Boolean)
+      },
       mundanoExtraSkills: $$('.mundano-extra-skill-select').map(select => select.value).filter(Boolean),
       classExtraSkills: $$('.class-extra-skill-select').map(select => select.value).filter(Boolean),
       activeClass: activeClass(),
@@ -218,7 +313,7 @@ import {
       originDoctrine: 'Formação Eclipse (camada profissional)',
       eclipseTraining: [fields.eclipseSkillOne, fields.eclipseSkillTwo, fields.eclipseSkillThree].filter(Boolean),
       eclipseGO: 'GO II',
-      schemaVersion: 4
+      schemaVersion: 6
     };
   }
 
@@ -317,14 +412,15 @@ import {
     if (!host) return;
     const nex = currentNex();
     const cls = activeClass();
+    const usage = skillAdvancementUsage();
     if (cls === 'Mundano') {
-      host.innerHTML = '<span>!</span> Enquanto estiver como Mundano, o personagem não recebe os avanços de Grau de Treinamento de classe. Eles começam após concluir o treinamento como Combatente, Especialista ou Ocultista.';
+      host.innerHTML = '<span>!</span> Enquanto estiver como Mundano, não há avanços de Grau de Treinamento da classe. Os graus concedidos pelo pacote de Espionagem são independentes do NEX.';
     } else if (nex < 35) {
-      host.innerHTML = `<span>!</span> No NEX ${nex}%, ainda não há avanço de Grau de Treinamento. No NEX 35%, ${cls} poderá melhorar ${trainingUpgradeCapacityAt(35)} perícias; um novo avanço ocorre no NEX 70%, calculado com o Intelecto daquele marco.`;
+      host.innerHTML = `<span>!</span> No NEX ${nex}%, ainda não há avanço de Grau de Treinamento pela Ordem. Os graus do pacote de Espionagem são fixos e não consomem esses avanços. No NEX 35%, ${cls} poderá melhorar ${trainingUpgradeCapacityAt(35)} perícias.`;
     } else if (nex < 70) {
-      host.innerHTML = `<span>!</span> NEX ${nex}%: no avanço de NEX 35%, ${cls} pode melhorar até ${trainingUpgradeCapacityAt(35)} perícias para Veterano. O avanço do NEX 70% será calculado separadamente.`;
+      host.innerHTML = `<span>!</span> NEX ${nex}%: avanço de NEX 35% = até ${trainingUpgradeCapacityAt(35)} perícias para Veterano. Melhorias já aplicadas acima da graduação concedida por Espionagem/Eclipse: ${usage.veteranImprovements} Veterano(s).`;
     } else {
-      host.innerHTML = `<span>!</span> NEX ${nex}%: limite do avanço de NEX 35% = ${trainingUpgradeCapacityAt(35)}; limite do avanço de NEX 70% = ${trainingUpgradeCapacityAt(70)}. Uma perícia Expert consome dois avanços.`;
+      host.innerHTML = `<span>!</span> NEX ${nex}%: limite de NEX 35% = ${trainingUpgradeCapacityAt(35)} Veterano(s); limite de NEX 70% = ${trainingUpgradeCapacityAt(70)} Expert(s). O pacote de Espionagem não consome esses limites.`;
     }
   }
 
@@ -427,7 +523,7 @@ import {
     const note = $('#class-availability-note');
     if (note) {
       if (!unlocked) {
-        note.innerHTML = '<span>!</span> NEX 0%: classe Mundano. Use 3 pontos para distribuir atributos; o personagem recebe PV, PE, SAN e perícias da classe Mundano. Ao atingir NEX 5%, poderá escolher uma futura classe.';
+        note.innerHTML = '<span>!</span> NEX 0%: classe Mundano. Use 4 pontos adicionais para distribuir atributos; o personagem recebe PV, PE, SAN e perícias da classe Mundano. Ao atingir NEX 5%, poderá escolher uma futura classe.';
       } else if (!selected) {
         note.innerHTML = '<span>!</span> NEX 5%: escolha Combatente, Especialista ou Ocultista. Até concluir o treinamento, o personagem continua usando os benefícios de Mundano.';
       } else if (!completed) {
@@ -639,30 +735,12 @@ import {
   }
 
   function applyRequiredTraining() {
-    const originSkills = currentOriginSkills();
-    const mundaneExtras = updateMundaneExtraSkillChoices();
-    const requiredClass = classMandatorySkillNames();
-    const extraSkills = updateClassExtraSkillChoices();
-    const desired = new Set([...originSkills, ...mundaneExtras, ...requiredClass, ...extraSkills]);
-    autoSkillNames.forEach(name => {
-      if (!desired.has(name)) {
-        const input = $(`[data-skill="${CSS.escape(name)}"]`);
-        if (input && input.dataset.autoAssigned === 'true' && input.value === 'trained') {
-          input.value = '';
-          delete input.dataset.autoAssigned;
-        }
-      }
-    });
-    desired.forEach(name => {
-      const input = $(`[data-skill="${CSS.escape(name)}"]`);
-      if (input && !input.value) {
-        input.value = 'trained';
-        input.dataset.autoAssigned = 'true';
-      }
-    });
-    autoSkillNames = desired;
-    updateSkills();
+    updateSpySkillOptions();
+    updateMundaneExtraSkillChoices();
+    updateClassExtraSkillChoices();
     updateEclipseSkillOptions();
+    syncSkillMatrix();
+    updateSkills();
     updateEclipseValidation();
   }
 
@@ -687,11 +765,27 @@ import {
     showToast(`Origem sorteada: ${origin}. Confira as perícias atribuídas automaticamente.`);
   }
 
+  function updateSpySkillOptions() {
+    const selects = $$('.spy-skill-select');
+    const previous = selects.map(select => select.value);
+    selects.forEach((select, index) => {
+      const blocked = new Set(previous.filter((value, otherIndex) => value && otherIndex !== index));
+      const current = previous[index];
+      const options = SKILLS.map(([name]) => blocked.has(name) ? '' : `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('');
+      select.innerHTML = '<option value="">SELECIONE UMA PERÍCIA</option>' + options;
+      select.value = current && !blocked.has(current) ? current : '';
+      select.disabled = isReadOnlyRecord;
+    });
+    const selected = selects.filter(select => select.value).length;
+    const count = $('#spy-training-count');
+    if (count) count.textContent = `${selected}/5`;
+  }
+
   function updateEclipseSkillOptions() {
     const selects = $$('.eclipse-skill-select');
     if (selects.length !== 3) return;
 
-    const baseSkills = new Set(Object.entries(getSkills()).filter(([, level]) => Boolean(level)).map(([name]) => name));
+    const baseSkills = new Set(Object.keys(effectiveSkillLevels({ includeEclipse: false })));
     const fixedSkills = ['Enganação', 'Furtividade'];
     const alternatives = ECLIPSE_CHOICES.slice(2);
     const previous = selects.map(select => select.value);
@@ -704,10 +798,6 @@ import {
         : alternatives;
       const allowed = pool.filter(name => !baseSkills.has(name) && !assigned.includes(name));
       let value = previous[index];
-
-      // Slots 01 e 02 concedem obrigatoriamente Enganação e Furtividade.
-      // Só podem ser substituídos por outra perícia elegível quando a fixa
-      // já estiver treinada por origem, Mundano, classe ou escolha manual.
       if (index < 2 && !baseSkills.has(fixed)) value = fixed;
       else if (!allowed.includes(value)) value = '';
 
@@ -733,7 +823,7 @@ import {
 
   function updateEclipseValidation() {
     const selected = $$('.eclipse-skill-select').map(select => select.value);
-    const base = new Set(Object.entries(getSkills()).filter(([, level]) => Boolean(level)).map(([name]) => name));
+    const base = new Set(Object.keys(effectiveSkillLevels({ includeEclipse: false })));
     const fixed = ['Enganação', 'Furtividade'];
     let error = '';
 
@@ -746,11 +836,11 @@ import {
         const required = fixed[index];
         if (base.has(required)) {
           if (!ECLIPSE_CHOICES.slice(2).includes(selected[index])) {
-            error = `${required} já está treinada; substitua o slot ${index + 1} por uma alternativa permitida.`;
+            error = `${required} já consta em outra camada; substitua o slot ${index + 1} por uma alternativa permitida.`;
             break;
           }
         } else if (selected[index] !== required) {
-          error = `O slot ${index + 1} deve conceder ${required}, pois ela ainda não está treinada.`;
+          error = `O slot ${index + 1} deve conceder ${required}, pois ela ainda não consta em outra camada.`;
           break;
         }
       }
@@ -759,12 +849,12 @@ import {
       }
       if (!error) {
         const duplicates = selected.filter(name => base.has(name));
-        if (duplicates.length) error = `Substitua perícias já treinadas: ${[...new Set(duplicates)].join(', ')}.`;
+        if (duplicates.length) error = `Substitua perícias já registradas em outra camada: ${[...new Set(duplicates)].join(', ')}.`;
       }
     }
 
     const info = $('#eclipse-training-feedback');
-    if (info) info.textContent = error || '03 treinamentos Eclipse registrados sem duplicação.';
+    if (info) info.textContent = error || '03 treinamentos Eclipse registrados e consolidados no quadro geral.';
     return !error;
   }
 
@@ -804,6 +894,10 @@ import {
       row.classList.toggle('selected-standard', level === 'trained');
       row.classList.toggle('selected-special', level === 'veteran' || level === 'expert');
     });
+    const total = $('#unique-skill-count');
+    if (total) total.textContent = String(counts.total).padStart(2, '0');
+    const eclipseCount = $('#eclipse-skill-count');
+    if (eclipseCount) eclipseCount.textContent = `${$$('.eclipse-skill-select').filter(select => select.value).length}/3`;
     updateEclipseValidation();
     updateTrainingRankGuidance();
   }
@@ -835,7 +929,7 @@ import {
     const list = $('#skill-list');
     list.innerHTML = SKILLS.map(([name, attribute]) => `
       <label class="skill-row">
-        <span class="skill-name"><b>${escapeHTML(name)}</b><small>ATRIBUTO / ${attribute}</small></span>
+        <span class="skill-name"><b>${escapeHTML(name)}</b><small class="skill-source-detail">ATRIBUTO / ${attribute} · SEM TREINAMENTO</small></span>
         <select aria-label="Grau de treinamento em ${escapeHTML(name)}" data-skill="${escapeHTML(name)}">
           <option value="">NÃO TREINADA</option>
           <option value="trained">TREINADO (+5)</option>
@@ -843,7 +937,35 @@ import {
           <option value="expert">EXPERT (+15)</option>
         </select>
       </label>`).join('');
-    $$('.skill-row select').forEach(select => select.addEventListener('change', () => { updateEclipseSkillOptions(); updateSkills(); updatePreview(); }));
+    $$('.skill-row select').forEach(select => select.addEventListener('change', () => {
+      const skillName = select.dataset.skill;
+      const sourceLevel = sourceSkillLevels()[skillName] || '';
+      if (select.value && !sourceLevel) {
+        delete manualSkillLevels[skillName];
+        syncSkillMatrix();
+        updateSkills();
+        showToast('O quadro inferior consolida e aprimora treinamentos existentes. Para adquirir uma perícia Treinada, escolha-a em uma das camadas superiores.');
+        return;
+      }
+      const sourceRank = SKILL_LEVEL_VALUE[sourceLevel] || 0;
+      const requestedRank = SKILL_LEVEL_VALUE[select.value] || 0;
+      if (!select.value || requestedRank <= sourceRank) delete manualSkillLevels[skillName];
+      else manualSkillLevels[skillName] = select.value;
+      applyRequiredTraining();
+      updatePreview();
+    }));
+  }
+
+  function renderSpySkillOptions() {
+    $$('.spy-skill-select').forEach(select => {
+      select.innerHTML = '<option value="">SELECIONE UMA PERÍCIA</option>' + SKILLS.map(([name]) => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join('');
+      select.addEventListener('change', () => {
+        updateSpySkillOptions();
+        applyRequiredTraining();
+        updatePreview();
+      });
+    });
+    updateSpySkillOptions();
   }
 
   function switchView(viewName) {
@@ -919,6 +1041,7 @@ import {
       if (mundaneChoices.length !== expectedMundane || mundaneChoices.some(value => !value)) return `Mundano precisa escolher ${expectedMundane} perícia(s) adicional(is), conforme Intelecto.`;
       if (new Set(mundaneChoices).size !== mundaneChoices.length || mundaneChoices.some(value => originSkills.includes(value))) return 'As perícias adicionais de Mundano não podem repetir as perícias da origem ou entre si.';
 
+      const spySelections = spySkillSelections();
       const transitionChoices = $$('.class-extra-skill-select').map(select => select.value);
       const requiredClassSkills = classMandatorySkillNames();
       const expectedTransitionChoices = Number($('#class-extra-training')?.dataset.requiredCount || 0);
@@ -926,10 +1049,13 @@ import {
         if (transitionChoices.length !== expectedTransitionChoices || transitionChoices.some(value => !value)) return `A transição para ${fields.characterClass} exige ${expectedTransitionChoices} perícia(s) adicional(is) preenchida(s), além das escolhas fixas.`;
         if (new Set(transitionChoices).size !== transitionChoices.length) return 'As perícias adicionais da classe não podem se repetir.';
         const preExisting = new Set([...originSkills, ...mundaneChoices, ...requiredClassSkills]);
-        if (transitionChoices.some(value => preExisting.has(value))) return 'As perícias da transição não podem repetir as perícias da origem, do Mundano ou as obrigatórias da classe.';
+        if (transitionChoices.some(value => preExisting.has(value))) return 'As perícias da transição não podem repetir as perícias da origem, do Mundano ou as obrigatórias da classe. A sobreposição com Espionagem é permitida e será consolidada pelo maior grau.';
       } else if (transitionChoices.length) {
         return 'As perícias da futura classe só podem ser escolhidas depois de concluir o treinamento.';
       }
+      if (spySelections.length !== 5 || spySelections.some(item => !item.skill)) return 'A Formação de Espionagem exige cinco escolhas: 1 Expert, 2 Veteranas e 2 Treinadas.';
+      if (new Set(spySelections.map(item => item.skill)).size !== 5) return 'As cinco perícias do pacote de Espionagem devem ser diferentes entre si.';
+      if (spySelections.some(item => !getSkills()[item.skill])) return 'Uma perícia de Espionagem não foi consolidada na matriz. Revise as escolhas superiores.';
       const allRequiredSkills = [...originSkills, ...mundaneChoices, ...requiredClassSkills, ...transitionChoices];
       const registeredSkills = getSkills();
       if (allRequiredSkills.some(name => !registeredSkills[name])) return 'Uma ou mais perícias obrigatórias ainda não aparecem como treinadas no quadro principal.';
@@ -938,14 +1064,15 @@ import {
       if (!updateEclipseValidation()) return $('#eclipse-training-feedback')?.textContent || 'Revise as três perícias da Formação Eclipse.';
       if (!fields.eclipseSpecialization) return 'Escolha Fantasma, Diplomata ou Engenheiro de Campo.';
       const nex = currentNex(fields.nex);
-      const counts = skillCounts();
+      const advancement = skillAdvancementUsage();
       const upgrade35 = trainingUpgradeCapacityAt(35);
       const upgrade70 = trainingUpgradeCapacityAt(70);
-      if (nex < 35 && (counts.veteran || counts.expert)) return 'O grau Veterano só pode ser obtido a partir de NEX 35%. Só o treinamento de classe efetivo libera essa progressão.';
-      if (nex < 70 && counts.expert) return 'O grau Expert só pode ser obtido a partir de NEX 70%.';
-      if (nex >= 35 && nex < 70 && counts.veteran > upgrade35) return `No NEX ${nex}%, sua classe pode elevar até ${upgrade35} perícias para Veterano.`;
-      if (nex >= 70 && counts.expert > upgrade70) return `No NEX ${nex}%, sua classe pode elevar até ${upgrade70} perícias para Expert.`;
-      if (nex >= 70 && counts.veteran + 2 * counts.expert > upgrade35 + upgrade70) return `O total de avanços de treinamento excede os ${upgrade35 + upgrade70} graus disponíveis entre NEX 35% e 70%.`;
+      if (advancement.unsupportedTraining) return 'O quadro consolidado não concede treinamento básico. Escolha as perícias nas camadas de Ordem, Espionagem ou Eclipse; use a matriz inferior apenas para melhorias posteriores.';
+      if (advancement.unsupportedAdvanced) return 'Uma perícia precisa estar treinada por uma camada válida antes de receber Veterano ou Expert. Confira a origem do treinamento.';
+      if (nex < 35 && advancement.veteranImprovements) return 'A progressão normal da Ordem só permite melhorar perícias para Veterano a partir de NEX 35%. Os graus fixos de Espionagem são independentes.';
+      if (nex < 70 && advancement.expertImprovements) return 'A progressão normal da Ordem só permite melhorar perícias para Expert a partir de NEX 70%. Os graus fixos de Espionagem são independentes.';
+      if (nex >= 35 && advancement.veteranImprovements > upgrade35) return `No NEX ${nex}%, o avanço de NEX 35% permite elevar até ${upgrade35} perícias para Veterano pela progressão normal.`;
+      if (nex >= 70 && advancement.expertImprovements > upgrade70) return `No NEX ${nex}%, sua classe pode elevar até ${upgrade70} perícias para Expert pela progressão normal.`;
     }
     if (step === 5) {
       if (!fields.coverName || !fields.coverProfession || !fields.coverNationality) return 'Nome falso, profissão de fachada e nacionalidade da cobertura são obrigatórios.';
@@ -1032,7 +1159,7 @@ import {
         record.id = record.code;
       }
     } catch (error) {
-      console.error('Falha ao salvar registro C.R.I.S.:', error);
+      console.error('Falha ao salvar registro A.R.C.A.:', error);
       showToast(error.code === 'permission-denied'
         ? 'ACESSO NEGADO // Confira as regras de acesso do Firestore.'
         : `Falha ao gravar o registro: ${error.message || 'erro desconhecido'}`);
@@ -1084,7 +1211,7 @@ import {
     const savedNex = Number(data.nex ?? 0);
     const isOldClassRecord = Number(data.schemaVersion || 0) < 4 && savedNex >= 5 && ['Combatente','Especialista','Ocultista'].includes(data.characterClass);
     legacyClassTraining = Boolean(data.legacyClassTraining || isOldClassRecord);
-    creationPointsBudget = Number(data.creationPointsBudget) === 4 || (Number(data.schemaVersion || 0) < 4 && savedNex >= 5) ? 4 : 3;
+    creationPointsBudget = 4; // Regra da mesa: quatro pontos adicionais para todos os agentes.
     pendingMundanoExtraSkills = Array.isArray(data.mundanoExtraSkills) ? [...data.mundanoExtraSkills] : [];
     pendingClassExtraSkills = Array.isArray(data.classExtraSkills) ? [...data.classExtraSkills] : [];
     if (savedNex < 5) {
@@ -1103,6 +1230,7 @@ import {
     updateClassOptions();
     if (data.classTrail) $('#class-trail').value = data.classTrail;
     populateEclipseSkills();
+    updateSpySkillOptions();
     ['eclipseSkillOne','eclipseSkillTwo','eclipseSkillThree'].forEach((key,index) => {
       const select = $$('.eclipse-skill-select')[index];
       if (select && data[key]) select.value = data[key];
@@ -1119,8 +1247,8 @@ import {
     activeRecord = record;
     setRecordReadOnly(false);
     attributes = { ...attributes, ...(record.data?.attributes || {}) };
+    manualSkillLevels = { ...(record.data?.manualSkills || record.data?.skills || {}) };
     setFields(record.data || {});
-    $$('.skill-row select').forEach(select => { const old = record.data?.skills?.[select.dataset.skill] || ''; select.value = old === 'special' ? 'veteran' : old; });
     if (!Array.isArray(record.data?.classExtraSkills)) {
       const fixed = new Set([
         $('#origin-skill-one').value, $('#origin-skill-two').value,
@@ -1194,9 +1322,10 @@ import {
     form.reset();
     attributes = { for: 1, agi: 1, int: 1, pre: 1, vig: 1 };
     autoSkillNames = new Set();
+    manualSkillLevels = {};
     pendingMundanoExtraSkills = [];
     pendingClassExtraSkills = [];
-    creationPointsBudget = 3;
+    creationPointsBudget = 4;
     legacyClassTraining = false;
     $$('.skill-row select').forEach(select => { select.value = ''; delete select.dataset.autoAssigned; });
     currentRecordId = clearActive ? null : currentRecordId;
@@ -1229,7 +1358,7 @@ import {
         <div class="credential-field"><span>ATRIBUTOS</span><b>${escapeHTML(attributeText)}</b></div>
         <div class="credential-field"><span>PERÍCIAS REGISTRADAS</span><b>${skills.length} / 28</b></div>
       </div>
-      <div class="credential-foot"><span>DATA: ${escapeHTML(formatDate(record.updatedAt))}</span><span>VALIDAÇÃO C.R.I.S. / AGUARDANDO COMANDO</span></div>`;
+      <div class="credential-foot"><span>DATA: ${escapeHTML(formatDate(record.updatedAt))}</span><span>VALIDAÇÃO A.R.C.A. / AGUARDANDO COMANDO</span></div>`;
     $('#credential-result').classList.remove('hidden');
   }
 
@@ -1271,7 +1400,7 @@ import {
     const skills = Object.entries(data.skills || {}).map(([name, value]) => `- ${name}: ${{trained:'TREINADO',veteran:'VETERANO',expert:'EXPERT'}[value] || value}`).join('\n');
     const attributesText = ATTRIBUTE_KEYS.map(key => `${ATTRIBUTE_NAMES[key]} ${data.attributesFinal?.[key] ?? data.attributes?.[key] ?? 1}`).join(' | ');
     return [
-      'PROTOCOLO SENTINELA — SISTEMA C.R.I.S.',
+      'PROTOCOLO SENTINELA — SISTEMA A.R.C.A.',
       'DIRETORIA DE LOGÍSTICA E REGISTRO / UNIDADE ECLIPSE',
       `CÓDIGO: ${record.code}`,
       `STATUS: ${record.status}`,
@@ -1295,6 +1424,7 @@ import {
       `Origem: ${data.origin === '__custom' ? data.originCustom : data.origin || data.originCivil || ''}`,
       `Formação Eclipse: GO II / ${data.eclipseSpecialization || ''}`,
       `Treinamentos Eclipse: ${(data.eclipseTraining || []).join(', ')}`,
+      `Treinamento de espionagem: 1 Expert (${data.spyTraining?.expert || data.spySkillExpert || '—'}); 2 Veteranas (${(data.spyTraining?.veteran || [data.spySkillVeteranOne, data.spySkillVeteranTwo].filter(Boolean)).join(', ') || '—'}); 2 Treinadas (${(data.spyTraining?.trained || [data.spySkillTrainedOne, data.spySkillTrainedTwo].filter(Boolean)).join(', ') || '—'})`,
       `Poder de origem: ${data.originPower || ''}`,
       `Registro do poder de origem: ${data.originPowerNotes || ''}`,
       `Habilidades de classe/trilha: ${data.classPower || ''}\n${data.classNotes || ''}`,
@@ -1325,7 +1455,7 @@ import {
       '',
       'OBJETIVO', data.objective || '',
       '',
-      'FIM DO REGISTRO — C.R.I.S.'
+      'FIM DO REGISTRO — A.R.C.A.'
     ].join('\n');
   }
 
@@ -1340,6 +1470,7 @@ import {
       ['Treinamento de classe', `${data.mundaneTrainingStatus || 'NÃO APLICÁVEL'} / Instrutor: ${data.trainingMentor || '—'} (NEX ${data.trainingMentorNex || '—'})`],
       ['Trilha', data.classTrail],
       ['Formação Eclipse', `${data.eclipseSpecialization || '—'} / GO II`],
+      ['Treinamento de espionagem', `Expert: ${data.spyTraining?.expert || data.spySkillExpert || '—'} / Veterano: ${(data.spyTraining?.veteran || [data.spySkillVeteranOne, data.spySkillVeteranTwo].filter(Boolean)).join(', ') || '—'} / Treinado: ${(data.spyTraining?.trained || [data.spySkillTrainedOne, data.spySkillTrainedTwo].filter(Boolean)).join(', ') || '—'}`],
       ['PV / PE / SAN atuais', `${data.currentPV || '—'} / ${data.currentPE || '—'} / ${data.currentSAN || '—'}`],
       ['Defesa / Deslocamento', `${data.defense || '—'} / ${data.movement || '—'}`],
       ['Elementos', data.elements],
@@ -1354,7 +1485,7 @@ import {
     const fieldHTML = fields.map(([label, value]) => `<div class="print-field"><div class="print-label">${escapeHTML(label)}</div><b>${escapeHTML(value || '—')}</b></div>`).join('');
     const section = (title, text) => `<h2>${escapeHTML(title)}</h2><p>${escapeHTML(text || '—')}</p>`;
     $('#print-dossier').innerHTML = `
-      <h1>PROTOCOLO SENTINELA / SISTEMA C.R.I.S.</h1>
+      <h1>PROTOCOLO SENTINELA / SISTEMA A.R.C.A.</h1>
       <p><b>DIRETORIA DE LOGÍSTICA E REGISTRO — UNIDADE ECLIPSE</b></p>
       <p>Código: <b>${escapeHTML(record.code)}</b> · Estado: <b>${escapeHTML(record.status)}</b> · Data: ${escapeHTML(formatDate(record.updatedAt))}</p>
       <div class="print-meta">${fieldHTML}</div>
@@ -1365,6 +1496,7 @@ import {
       ${section('Objetivo', data.objective)}
       ${section('Perícias de Mundano', (data.mundanoExtraSkills || []).join(', '))}
       ${section('Perícias de transição de classe', (data.classExtraSkills || []).join(', '))}
+      ${section('Treinamento de Espionagem', `Expert: ${data.spyTraining?.expert || data.spySkillExpert || '—'}\nVeteranas: ${(data.spyTraining?.veteran || [data.spySkillVeteranOne, data.spySkillVeteranTwo].filter(Boolean)).join(', ') || '—'}\nTreinadas: ${(data.spyTraining?.trained || [data.spySkillTrainedOne, data.spySkillTrainedTwo].filter(Boolean)).join(', ') || '—'}`)}
       ${section('Formação Eclipse', (data.eclipseTraining || []).join(', '))}
       ${section('Habilidades de classe e trilha', `${data.classPower || ''}\n${data.classNotes || ''}`)}
       ${section('Poder de origem', `${data.originPower || ''}\n${data.originPowerNotes || ''}`)}
@@ -1534,6 +1666,7 @@ import {
   }));
 
   renderSkills();
+  renderSpySkillOptions();
   populateEclipseSkills(); updateOriginSkills(); updateAttributeAdvancementFields(); updateClassOptions(); updateSpecializationInfo(); updateTrainingRankGuidance();
   recordsCache = readLocalRecords();
   updatePreview();

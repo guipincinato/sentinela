@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 600" role="img" aria-label="Bandeira do Reino Unido — Union Flag" preserveAspectRatio="xMidYMid meet">
+<title>Bandeira do Reino Unido — Union Flag</title>
+<defs>
+  <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".13"/>
+    <stop offset=".12" stop-color="#fff" stop-opacity=".075"/>
+    <stop offset=".27" stop-color="#000" stop-opacity=".045"/>
+    <stop offset=".46" stop-color="#fff" stop-opacity=".035"/>
+    <stop offset=".64" stop-color="#000" stop-opacity=".055"/>
+    <stop offset=".82" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="verticalShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+    <stop offset=".18" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="flagClip"><rect x="0" y="0" width="900" height="600"/></clipPath>
+</defs>
+<g clip-path="url(#flagClip)">
+
+<rect width="900" height="600" fill="#012169"/>
+<!-- St Andrew's white diagonals -->
+<rect x="-120" y="260" width="1140" height="80" transform="rotate(33.69 450 300)" fill="#FFFFFF"/>
+<rect x="-120" y="260" width="1140" height="80" transform="rotate(-33.69 450 300)" fill="#FFFFFF"/>
+<!-- St Patrick's red diagonals, deliberately offset -->
+<path d="M0 0 L52 0 L900 548 L900 600 L848 600 L0 52 Z" fill="#C8102E"/>
+<path d="M848 0 L900 0 L900 52 L52 600 L0 600 L0 548 Z" fill="#C8102E"/>
+<!-- St George's white and red cross -->
+<rect x="0" y="225" width="900" height="150" fill="#FFFFFF"/>
+<rect x="345" y="0" width="210" height="600" fill="#FFFFFF"/>
+<rect x="0" y="255" width="900" height="90" fill="#C8102E"/>
+<rect x="390" y="0" width="120" height="600" fill="#C8102E"/>
+
+<rect width="900" height="600" fill="url(#cloth)" opacity=".62"/>
+<path d="M118 -20 C170 145 92 390 152 625" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="54"/>
+<path d="M122 -20 C174 145 96 390 156 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="18"/>
+<path d="M455 -20 C410 160 505 420 455 625" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="30"/>
+<path d="M745 -20 C690 170 795 400 735 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="44"/>
+<rect width="900" height="600" fill="url(#verticalShade)"/>
+</g>
+<rect x="3" y="3" width="894" height="594" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="6"/>
+<rect x="8" y="8" width="884" height="584" fill="none" stroke="#111820" stroke-opacity=".36" stroke-width="3"/>
+</svg>

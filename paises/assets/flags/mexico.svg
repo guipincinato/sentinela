@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 600" role="img" aria-label="Bandeira do México com brasão nacional" preserveAspectRatio="xMidYMid meet">
+<title>Bandeira do México com brasão nacional</title>
+<defs>
+  <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".13"/>
+    <stop offset=".12" stop-color="#fff" stop-opacity=".075"/>
+    <stop offset=".27" stop-color="#000" stop-opacity=".045"/>
+    <stop offset=".46" stop-color="#fff" stop-opacity=".035"/>
+    <stop offset=".64" stop-color="#000" stop-opacity=".055"/>
+    <stop offset=".82" stop-color="#fff" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="verticalShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+    <stop offset=".18" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".82" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="flagClip"><rect x="0" y="0" width="900" height="600"/></clipPath>
+</defs>
+<g clip-path="url(#flagClip)">
+
+<rect width="300" height="600" fill="#006847"/>
+<rect x="300" width="300" height="600" fill="#F4F0E6"/>
+<rect x="600" width="300" height="600" fill="#CE1126"/>
+<g transform="translate(450 307)">
+  <!-- Laurel and oak branches frame the emblem -->
+  <path d="M-105 130 C-159 71 -145 -26 -100 -97 C-123 -21 -107 47 -70 102" fill="none" stroke="#3E7F45" stroke-width="11" stroke-linecap="round"/>
+  <path d="M105 130 C159 71 145 -26 100 -97 C123 -21 107 47 70 102" fill="none" stroke="#3E7F45" stroke-width="11" stroke-linecap="round"/>
+  <g fill="#5C9B53" stroke="#346D3B" stroke-width="2">
+    <path d="M-129 85 Q-155 67 -159 39 Q-129 48 -119 72 Z"/><path d="M-139 41 Q-163 19 -154 -7 Q-128 8 -129 33 Z"/><path d="M-132 -2 Q-150 -31 -131 -53 Q-111 -29 -120 -5 Z"/><path d="M-111 -47 Q-120 -77 -93 -94 Q-81 -65 -99 -43 Z"/>
+    <path d="M129 85 Q155 67 159 39 Q129 48 119 72 Z"/><path d="M139 41 Q163 19 154 -7 Q128 8 129 33 Z"/><path d="M132 -2 Q150 -31 131 -53 Q111 -29 120 -5 Z"/><path d="M111 -47 Q120 -77 93 -94 Q81 -65 99 -43 Z"/>
+  </g>
+  <!-- Water and rocky island -->
+  <path d="M-91 138 Q-45 119 0 137 Q45 119 91 138 L111 161 Q0 184 -111 161 Z" fill="#A77B42" stroke="#76552F" stroke-width="4"/>
+  <path d="M-94 174 Q-47 158 0 174 Q47 158 94 174" fill="none" stroke="#4A8FA2" stroke-width="8" stroke-linecap="round"/>
+  <path d="M-74 190 Q-36 177 0 190 Q36 177 74 190" fill="none" stroke="#4A8FA2" stroke-width="6" stroke-linecap="round"/>
+  <!-- Prickly pear cactus behind the eagle -->
+  <g fill="#28794B" stroke="#195B39" stroke-width="4">
+    <path d="M-12 145 L-12 8 Q-12 -11 -29 -11 Q-46 -11 -46 7 L-46 39 Q-46 57 -63 57 Q-80 57 -80 39 L-80 19 L-66 19 L-66 39 Q-66 43 -63 43 Q-60 43 -60 39 L-60 7 Q-60 -25 -29 -25 Q2 -25 2 8 L2 145 Z"/>
+    <path d="M-12 35 Q8 35 8 16 L8 -3 Q8 -19 25 -19 Q42 -19 42 -3 L42 27 L28 27 L28 -3 Q28 -5 25 -5 Q22 -5 22 -3 L22 16 Q22 49 -12 49 Z"/>
+    <path d="M-12 90 Q-31 90 -31 72 L-31 60 L-17 60 L-17 72 Q-17 76 -12 76 Z"/>
+  </g>
+  <!-- Eagle's broad wings, with visible feather divisions -->
+  <path d="M-9 6 C-49 -14 -89 -53 -108 -94 C-77 -87 -49 -65 -31 -44 C-54 -86 -50 -111 -35 -129 C-14 -101 -5 -68 0 -36 C5 -76 22 -108 46 -123 C49 -82 36 -45 20 -22 C49 -49 83 -64 110 -61 C92 -23 55 8 18 25 Z" fill="#754024" stroke="#4A291C" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M-88 -75 Q-57 -59 -32 -23 M-68 -101 Q-43 -71 -20 -38 M-40 -120 Q-20 -83 -7 -43 M87 -48 Q56 -35 24 -8 M69 -76 Q46 -48 18 -23 M39 -111 Q24 -76 10 -42" fill="none" stroke="#A96B3D" stroke-width="6" stroke-linecap="round"/>
+  <!-- Tail feathers -->
+  <path d="M-13 30 Q-42 60 -55 112 L-26 119 L0 76 L19 120 L45 108 Q26 59 15 29 Z" fill="#8B4B2A" stroke="#4A291C" stroke-width="4"/>
+  <!-- Body and breast -->
+  <path d="M-14 4 Q-35 24 -25 61 Q-18 91 4 101 Q29 72 23 39 Q20 13 2 -1 Z" fill="#8A4B2A" stroke="#4A291C" stroke-width="4"/>
+  <path d="M-13 32 Q-4 55 5 72" fill="none" stroke="#C28A4B" stroke-width="6" stroke-linecap="round"/>
+  <!-- Neck, head, eye and hooked beak -->
+  <path d="M7 17 Q18 -7 24 -28 Q30 -49 48 -46 Q66 -42 63 -25 Q60 -10 43 -8 L28 21 Z" fill="#8D4B2A" stroke="#4A291C" stroke-width="4"/>
+  <path d="M44 -42 Q60 -54 76 -40 L65 -24 L48 -28 Z" fill="#D7AD49" stroke="#76552F" stroke-width="3"/>
+  <circle cx="48" cy="-39" r="4.5" fill="#171717"/>
+  <!-- Serpent in the beak -->
+  <path d="M70 -31 Q91 -17 78 1 Q67 16 52 3 Q40 -7 53 -18 Q63 -26 69 -13 Q74 -4 65 0" fill="none" stroke="#27804A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M77 1 L89 9 L77 11 Z" fill="#27804A" stroke="#195B39" stroke-width="2"/>
+  <!-- Talons -->
+  <path d="M-6 91 L-22 111 L-5 106 L4 117 L12 104 L23 110 L15 90" fill="#D8B154" stroke="#76552F" stroke-width="4" stroke-linejoin="round"/>
+</g>
+
+<rect width="900" height="600" fill="url(#cloth)" opacity=".62"/>
+<path d="M118 -20 C170 145 92 390 152 625" fill="none" stroke="#fff" stroke-opacity=".075" stroke-width="54"/>
+<path d="M122 -20 C174 145 96 390 156 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="18"/>
+<path d="M455 -20 C410 160 505 420 455 625" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="30"/>
+<path d="M745 -20 C690 170 795 400 735 625" fill="none" stroke="#000" stroke-opacity=".045" stroke-width="44"/>
+<rect width="900" height="600" fill="url(#verticalShade)"/>
+</g>
+<rect x="3" y="3" width="894" height="594" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="6"/>
+<rect x="8" y="8" width="884" height="584" fill="none" stroke="#111820" stroke-opacity=".36" stroke-width="3"/>
+</svg>
